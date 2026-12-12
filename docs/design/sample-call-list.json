@@ -1,0 +1,666 @@
+{
+  "status": {
+    "donors": 906,
+    "data_as_of": "2026-12-08"
+  },
+  "report": "call-list-2026-12-08.csv",
+  "by_action": [
+    {
+      "label": "call",
+      "count": 25
+    }
+  ],
+  "by_reason": [
+    {
+      "label": "lapsed_holiday_giver",
+      "count": 20
+    },
+    {
+      "label": "major_lapsed",
+      "count": 15
+    },
+    {
+      "label": "open_promise",
+      "count": 7
+    },
+    {
+      "label": "card_failed",
+      "count": 6
+    },
+    {
+      "label": "tour_not_given",
+      "count": 4
+    }
+  ],
+  "donors": [
+    {
+      "rank": 1,
+      "constituent_id": "C106437",
+      "action": "call",
+      "score": 125,
+      "reasons": [
+        "Said they'd give at year end 22 days ago; no gift since",
+        "Asked for a warehouse tour; no tour logged yet",
+        "Gave last holiday season, nothing yet this fiscal year (last gift $915)",
+        "Lapsed donor with $2,595 given since 2024"
+      ],
+      "reason_ids": [
+        "open_promise",
+        "tour_not_given",
+        "lapsed_holiday_giver",
+        "major_lapsed"
+      ],
+      "facts": {
+        "constituent_type": "Individual",
+        "zip": "75201",
+        "assigned_to": "Donor Relations",
+        "last_gift_date": "2025-11-27",
+        "last_gift_amount": 915.0,
+        "lifetime_giving": 2595.0,
+        "gift_count": 5,
+        "monthly_status": "none",
+        "days_since_contact": 22
+      }
+    },
+    {
+      "rank": 2,
+      "constituent_id": "C107456",
+      "action": "call",
+      "score": 100,
+      "reasons": [
+        "Said they'd give at year end 251 days ago; no gift since",
+        "Asked for a warehouse tour; no tour logged yet",
+        "Lapsed donor with $26,920 given since 2024"
+      ],
+      "reason_ids": [
+        "open_promise",
+        "tour_not_given",
+        "major_lapsed"
+      ],
+      "facts": {
+        "constituent_type": "Foundation",
+        "zip": "77362",
+        "assigned_to": "Development Director",
+        "last_gift_date": "2025-09-11",
+        "last_gift_amount": 14815.0,
+        "lifetime_giving": 26920.0,
+        "gift_count": 2,
+        "monthly_status": "none",
+        "days_since_contact": 73
+      }
+    },
+    {
+      "rank": 3,
+      "constituent_id": "C106401",
+      "action": "call",
+      "score": 95,
+      "reasons": [
+        "Said they'd give at year end 19 days ago; no gift since",
+        "Gave last holiday season, nothing yet this fiscal year (last gift $755)",
+        "Lapsed donor with $3,340 given since 2024"
+      ],
+      "reason_ids": [
+        "open_promise",
+        "lapsed_holiday_giver",
+        "major_lapsed"
+      ],
+      "facts": {
+        "constituent_type": "Individual",
+        "zip": "77380",
+        "assigned_to": "Donor Relations",
+        "last_gift_date": "2025-11-27",
+        "last_gift_amount": 755.0,
+        "lifetime_giving": 3340.0,
+        "gift_count": 4,
+        "monthly_status": "none",
+        "days_since_contact": 19
+      }
+    },
+    {
+      "rank": 4,
+      "constituent_id": "C106442",
+      "action": "call",
+      "score": 95,
+      "reasons": [
+        "Said they'd give at year end 76 days ago; no gift since",
+        "Gave last holiday season, nothing yet this fiscal year (last gift $425)",
+        "Lapsed donor with $2,590 given since 2024"
+      ],
+      "reason_ids": [
+        "open_promise",
+        "lapsed_holiday_giver",
+        "major_lapsed"
+      ],
+      "facts": {
+        "constituent_type": "Individual",
+        "zip": "77385",
+        "assigned_to": "Donor Relations",
+        "last_gift_date": "2026-01-22",
+        "last_gift_amount": 425.0,
+        "lifetime_giving": 2590.0,
+        "gift_count": 3,
+        "monthly_status": "none",
+        "days_since_contact": 76
+      }
+    },
+    {
+      "rank": 5,
+      "constituent_id": "C107461",
+      "action": "call",
+      "score": 80,
+      "reasons": [
+        "Said they'd give at year end 199 days ago; no gift since",
+        "Asked for a warehouse tour; no tour logged yet"
+      ],
+      "reason_ids": [
+        "open_promise",
+        "tour_not_given"
+      ],
+      "facts": {
+        "constituent_type": "Foundation",
+        "zip": "77303",
+        "assigned_to": "Development Director",
+        "last_gift_date": "2025-04-22",
+        "last_gift_amount": 8465.0,
+        "lifetime_giving": 59055.0,
+        "gift_count": 2,
+        "monthly_status": "none",
+        "days_since_contact": 164
+      }
+    },
+    {
+      "rank": 6,
+      "constituent_id": "C106333",
+      "action": "call",
+      "score": 75,
+      "reasons": [
+        "Said they'd give at year end 151 days ago; no gift since",
+        "Gave last holiday season, nothing yet this fiscal year (last gift $495)"
+      ],
+      "reason_ids": [
+        "open_promise",
+        "lapsed_holiday_giver"
+      ],
+      "facts": {
+        "constituent_type": "Individual",
+        "zip": "77301",
+        "assigned_to": "Development Director",
+        "last_gift_date": "2025-12-27",
+        "last_gift_amount": 495.0,
+        "lifetime_giving": 495.0,
+        "gift_count": 1,
+        "monthly_status": "none",
+        "days_since_contact": 58
+      }
+    },
+    {
+      "rank": 7,
+      "constituent_id": "C106378",
+      "action": "call",
+      "score": 75,
+      "reasons": [
+        "Said they'd give at year end 202 days ago; no gift since",
+        "Gave last holiday season, nothing yet this fiscal year (last gift $515)"
+      ],
+      "reason_ids": [
+        "open_promise",
+        "lapsed_holiday_giver"
+      ],
+      "facts": {
+        "constituent_type": "Household",
+        "zip": "77356",
+        "assigned_to": "Donor Relations",
+        "last_gift_date": "2025-11-16",
+        "last_gift_amount": 515.0,
+        "lifetime_giving": 515.0,
+        "gift_count": 1,
+        "monthly_status": "none",
+        "days_since_contact": 202
+      }
+    },
+    {
+      "rank": 8,
+      "constituent_id": "C106165",
+      "action": "call",
+      "score": 65,
+      "reasons": [
+        "Monthly gift of $50 stopped: card failed",
+        "Gave last holiday season, nothing yet this fiscal year (last gift $50)"
+      ],
+      "reason_ids": [
+        "card_failed",
+        "lapsed_holiday_giver"
+      ],
+      "facts": {
+        "constituent_type": "Individual",
+        "zip": "77389",
+        "assigned_to": "Donor Relations",
+        "last_gift_date": "2026-04-28",
+        "last_gift_amount": 50.0,
+        "lifetime_giving": 700.0,
+        "gift_count": 14,
+        "monthly_status": "Card failed",
+        "days_since_contact": null
+      }
+    },
+    {
+      "rank": 9,
+      "constituent_id": "C106183",
+      "action": "call",
+      "score": 65,
+      "reasons": [
+        "Monthly gift of $20 stopped: card failed",
+        "Gave last holiday season, nothing yet this fiscal year (last gift $20)"
+      ],
+      "reason_ids": [
+        "card_failed",
+        "lapsed_holiday_giver"
+      ],
+      "facts": {
+        "constituent_type": "Household",
+        "zip": "77354",
+        "assigned_to": "Donor Relations",
+        "last_gift_date": "2026-03-28",
+        "last_gift_amount": 20.0,
+        "lifetime_giving": 265.0,
+        "gift_count": 9,
+        "monthly_status": "Card failed",
+        "days_since_contact": null
+      }
+    },
+    {
+      "rank": 10,
+      "constituent_id": "C106201",
+      "action": "call",
+      "score": 65,
+      "reasons": [
+        "Monthly gift of $100 stopped: card failed",
+        "Gave last holiday season, nothing yet this fiscal year (last gift $100)"
+      ],
+      "reason_ids": [
+        "card_failed",
+        "lapsed_holiday_giver"
+      ],
+      "facts": {
+        "constituent_type": "Individual",
+        "zip": "77379",
+        "assigned_to": "Donor Relations",
+        "last_gift_date": "2025-12-16",
+        "last_gift_amount": 100.0,
+        "lifetime_giving": 2000.0,
+        "gift_count": 20,
+        "monthly_status": "Card failed",
+        "days_since_contact": 341
+      }
+    },
+    {
+      "rank": 11,
+      "constituent_id": "C106388",
+      "action": "call",
+      "score": 55,
+      "reasons": [
+        "Asked for a warehouse tour; no tour logged yet",
+        "Gave last holiday season, nothing yet this fiscal year (last gift $960)"
+      ],
+      "reason_ids": [
+        "tour_not_given",
+        "lapsed_holiday_giver"
+      ],
+      "facts": {
+        "constituent_type": "Individual",
+        "zip": "77303",
+        "assigned_to": "Development Director",
+        "last_gift_date": "2025-11-17",
+        "last_gift_amount": 960.0,
+        "lifetime_giving": 2380.0,
+        "gift_count": 3,
+        "monthly_status": "none",
+        "days_since_contact": 111
+      }
+    },
+    {
+      "rank": 12,
+      "constituent_id": "C106327",
+      "action": "call",
+      "score": 45,
+      "reasons": [
+        "Gave last holiday season, nothing yet this fiscal year (last gift $45)",
+        "Lapsed donor with $2,765 given since 2024"
+      ],
+      "reason_ids": [
+        "lapsed_holiday_giver",
+        "major_lapsed"
+      ],
+      "facts": {
+        "constituent_type": "Household",
+        "zip": "77302",
+        "assigned_to": "Development Director",
+        "last_gift_date": "2025-12-30",
+        "last_gift_amount": 45.0,
+        "lifetime_giving": 2765.0,
+        "gift_count": 3,
+        "monthly_status": "none",
+        "days_since_contact": 70
+      }
+    },
+    {
+      "rank": 13,
+      "constituent_id": "C106356",
+      "action": "call",
+      "score": 45,
+      "reasons": [
+        "Gave last holiday season, nothing yet this fiscal year (last gift $1,060)",
+        "Lapsed donor with $2,500 given since 2024"
+      ],
+      "reason_ids": [
+        "lapsed_holiday_giver",
+        "major_lapsed"
+      ],
+      "facts": {
+        "constituent_type": "Individual",
+        "zip": "77303",
+        "assigned_to": "unassigned",
+        "last_gift_date": "2026-01-15",
+        "last_gift_amount": 1060.0,
+        "lifetime_giving": 2500.0,
+        "gift_count": 3,
+        "monthly_status": "none",
+        "days_since_contact": 309
+      }
+    },
+    {
+      "rank": 14,
+      "constituent_id": "C106370",
+      "action": "call",
+      "score": 45,
+      "reasons": [
+        "Gave last holiday season, nothing yet this fiscal year (last gift $1,540)",
+        "Lapsed donor with $4,860 given since 2024"
+      ],
+      "reason_ids": [
+        "lapsed_holiday_giver",
+        "major_lapsed"
+      ],
+      "facts": {
+        "constituent_type": "Individual",
+        "zip": "77365",
+        "assigned_to": "unassigned",
+        "last_gift_date": "2025-11-26",
+        "last_gift_amount": 1540.0,
+        "lifetime_giving": 4860.0,
+        "gift_count": 3,
+        "monthly_status": "none",
+        "days_since_contact": 371
+      }
+    },
+    {
+      "rank": 15,
+      "constituent_id": "C106476",
+      "action": "call",
+      "score": 45,
+      "reasons": [
+        "Gave last holiday season, nothing yet this fiscal year (last gift $4,495)",
+        "Lapsed donor with $29,690 given since 2024"
+      ],
+      "reason_ids": [
+        "lapsed_holiday_giver",
+        "major_lapsed"
+      ],
+      "facts": {
+        "constituent_type": "Household",
+        "zip": "77384",
+        "assigned_to": "Development Director",
+        "last_gift_date": "2026-04-21",
+        "last_gift_amount": 4495.0,
+        "lifetime_giving": 29690.0,
+        "gift_count": 3,
+        "monthly_status": "none",
+        "days_since_contact": 214
+      }
+    },
+    {
+      "rank": 16,
+      "constituent_id": "C106479",
+      "action": "call",
+      "score": 45,
+      "reasons": [
+        "Gave last holiday season, nothing yet this fiscal year (last gift $16,770)",
+        "Lapsed donor with $27,610 given since 2024"
+      ],
+      "reason_ids": [
+        "lapsed_holiday_giver",
+        "major_lapsed"
+      ],
+      "facts": {
+        "constituent_type": "Individual",
+        "zip": "77381",
+        "assigned_to": "Development Director",
+        "last_gift_date": "2026-06-23",
+        "last_gift_amount": 16770.0,
+        "lifetime_giving": 27610.0,
+        "gift_count": 3,
+        "monthly_status": "none",
+        "days_since_contact": 79
+      }
+    },
+    {
+      "rank": 17,
+      "constituent_id": "C106485",
+      "action": "call",
+      "score": 45,
+      "reasons": [
+        "Gave last holiday season, nothing yet this fiscal year (last gift $7,700)",
+        "Lapsed donor with $7,700 given since 2024"
+      ],
+      "reason_ids": [
+        "lapsed_holiday_giver",
+        "major_lapsed"
+      ],
+      "facts": {
+        "constituent_type": "Individual",
+        "zip": "77365",
+        "assigned_to": "Development Director",
+        "last_gift_date": "2025-12-13",
+        "last_gift_amount": 7700.0,
+        "lifetime_giving": 7700.0,
+        "gift_count": 1,
+        "monthly_status": "none",
+        "days_since_contact": 273
+      }
+    },
+    {
+      "rank": 18,
+      "constituent_id": "C107245",
+      "action": "call",
+      "score": 45,
+      "reasons": [
+        "Gave last holiday season, nothing yet this fiscal year (last gift $5,375)",
+        "Lapsed donor with $5,610 given since 2024"
+      ],
+      "reason_ids": [
+        "lapsed_holiday_giver",
+        "major_lapsed"
+      ],
+      "facts": {
+        "constituent_type": "Business",
+        "zip": "77386",
+        "assigned_to": "unassigned",
+        "last_gift_date": "2025-12-25",
+        "last_gift_amount": 5375.0,
+        "lifetime_giving": 5610.0,
+        "gift_count": 2,
+        "monthly_status": "none",
+        "days_since_contact": 658
+      }
+    },
+    {
+      "rank": 19,
+      "constituent_id": "C107267",
+      "action": "call",
+      "score": 45,
+      "reasons": [
+        "Gave last holiday season, nothing yet this fiscal year (last gift $840)",
+        "Lapsed donor with $5,505 given since 2024"
+      ],
+      "reason_ids": [
+        "lapsed_holiday_giver",
+        "major_lapsed"
+      ],
+      "facts": {
+        "constituent_type": "Business",
+        "zip": "77389",
+        "assigned_to": "unassigned",
+        "last_gift_date": "2026-02-18",
+        "last_gift_amount": 840.0,
+        "lifetime_giving": 5505.0,
+        "gift_count": 2,
+        "monthly_status": "none",
+        "days_since_contact": 286
+      }
+    },
+    {
+      "rank": 20,
+      "constituent_id": "C107316",
+      "action": "call",
+      "score": 45,
+      "reasons": [
+        "Gave last holiday season, nothing yet this fiscal year (last gift $1,335)",
+        "Lapsed donor with $2,515 given since 2024"
+      ],
+      "reason_ids": [
+        "lapsed_holiday_giver",
+        "major_lapsed"
+      ],
+      "facts": {
+        "constituent_type": "Business",
+        "zip": "77379",
+        "assigned_to": "unassigned",
+        "last_gift_date": "2026-01-28",
+        "last_gift_amount": 1335.0,
+        "lifetime_giving": 2515.0,
+        "gift_count": 3,
+        "monthly_status": "none",
+        "days_since_contact": 309
+      }
+    },
+    {
+      "rank": 21,
+      "constituent_id": "C107320",
+      "action": "call",
+      "score": 45,
+      "reasons": [
+        "Gave last holiday season, nothing yet this fiscal year (last gift $1,080)",
+        "Lapsed donor with $4,100 given since 2024"
+      ],
+      "reason_ids": [
+        "lapsed_holiday_giver",
+        "major_lapsed"
+      ],
+      "facts": {
+        "constituent_type": "Business",
+        "zip": "77386",
+        "assigned_to": "unassigned",
+        "last_gift_date": "2025-12-24",
+        "last_gift_amount": 1080.0,
+        "lifetime_giving": 4100.0,
+        "gift_count": 3,
+        "monthly_status": "none",
+        "days_since_contact": 343
+      }
+    },
+    {
+      "rank": 22,
+      "constituent_id": "C107323",
+      "action": "call",
+      "score": 45,
+      "reasons": [
+        "Gave last holiday season, nothing yet this fiscal year (last gift $1,110)",
+        "Lapsed donor with $3,830 given since 2024"
+      ],
+      "reason_ids": [
+        "lapsed_holiday_giver",
+        "major_lapsed"
+      ],
+      "facts": {
+        "constituent_type": "Business",
+        "zip": "77354",
+        "assigned_to": "unassigned",
+        "last_gift_date": "2026-05-03",
+        "last_gift_amount": 1110.0,
+        "lifetime_giving": 3830.0,
+        "gift_count": 2,
+        "monthly_status": "none",
+        "days_since_contact": 206
+      }
+    },
+    {
+      "rank": 23,
+      "constituent_id": "C106186",
+      "action": "call",
+      "score": 40,
+      "reasons": [
+        "Monthly gift of $25 stopped: card failed"
+      ],
+      "reason_ids": [
+        "card_failed"
+      ],
+      "facts": {
+        "constituent_type": "Individual",
+        "zip": "77354",
+        "assigned_to": "Donor Relations",
+        "last_gift_date": "2024-08-14",
+        "last_gift_amount": 25.0,
+        "lifetime_giving": 175.0,
+        "gift_count": 7,
+        "monthly_status": "Card failed",
+        "days_since_contact": 818
+      }
+    },
+    {
+      "rank": 24,
+      "constituent_id": "C106211",
+      "action": "call",
+      "score": 40,
+      "reasons": [
+        "Monthly gift of $10 stopped: card failed"
+      ],
+      "reason_ids": [
+        "card_failed"
+      ],
+      "facts": {
+        "constituent_type": "Household",
+        "zip": "77304",
+        "assigned_to": "Donor Relations",
+        "last_gift_date": "2026-11-27",
+        "last_gift_amount": 10.0,
+        "lifetime_giving": 130.0,
+        "gift_count": 13,
+        "monthly_status": "Card failed",
+        "days_since_contact": null
+      }
+    },
+    {
+      "rank": 25,
+      "constituent_id": "C106234",
+      "action": "call",
+      "score": 40,
+      "reasons": [
+        "Monthly gift of $100 stopped: card failed"
+      ],
+      "reason_ids": [
+        "card_failed"
+      ],
+      "facts": {
+        "constituent_type": "Household",
+        "zip": "77378",
+        "assigned_to": "Donor Relations",
+        "last_gift_date": "2025-04-25",
+        "last_gift_amount": 100.0,
+        "lifetime_giving": 1500.0,
+        "gift_count": 15,
+        "monthly_status": "Card failed",
+        "days_since_contact": 575
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+target-version = "py314"
+extend-exclude = ["samples"]
+
+[lint]
+select = ["ALL"]
+ignore = ["COM812", "CPY001", "D", "TC001", "TC002", "TC003"]
+
+[lint.per-file-ignores]
+"tests/**" = ["S101", "PLR2004"]
+"tools/check.py" = ["S603", "S607"]
+"tests/test_samples.py" = ["S603"]
+
+[lint.flake8-pytest-style]
+fixture-parentheses = true
+
+[lint.flake8-tidy-imports.banned-api]
+"typing.no_type_check" = { msg = "turns off type checking for the function" }
+"typing.TYPE_CHECKING" = { msg = "code under it is skipped at runtime or by mypy" }

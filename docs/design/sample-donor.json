@@ -1,0 +1,90 @@
+{
+  "status": {
+    "donors": 906,
+    "data_as_of": "2026-12-08"
+  },
+  "constituent_id": "C106401",
+  "facts": {
+    "constituent_type": "Individual",
+    "zip": "77380",
+    "assigned_to": "Donor Relations",
+    "last_gift_date": "2025-11-27",
+    "last_gift_amount": 755.0,
+    "lifetime_giving": 3340.0,
+    "gift_count": 4,
+    "monthly_status": "none",
+    "days_since_contact": 19,
+    "has_email": true,
+    "has_phone": true,
+    "first_gift_date": "2024-01-28",
+    "largest_gift": 1030.0,
+    "gave_fy25": true,
+    "gave_fy26": true,
+    "gave_fy27": false,
+    "monthly_amount": null,
+    "giving_society": "none",
+    "volunteer_hours": 0.0,
+    "events_count": 2,
+    "promise_open": true,
+    "tour_requested_unmet": false,
+    "zip_median_income": null,
+    "zip_pct_bachelors": null,
+    "zip_median_home_value": null
+  },
+  "recent_gifts": [
+    {
+      "gift_date": "2025-11-27",
+      "amount": 755.0,
+      "appeal": "Holiday mail appeal",
+      "fund": "General operating",
+      "payment_method": "Check"
+    },
+    {
+      "gift_date": "2025-02-16",
+      "amount": 525.0,
+      "appeal": "Gala",
+      "fund": "General operating",
+      "payment_method": "Check"
+    },
+    {
+      "gift_date": "2024-11-24",
+      "amount": 1030.0,
+      "appeal": "Holiday mail appeal",
+      "fund": "General operating",
+      "payment_method": "Online card"
+    },
+    {
+      "gift_date": "2024-01-28",
+      "amount": 1030.0,
+      "appeal": "Gala",
+      "fund": "General operating",
+      "payment_method": "Check"
+    }
+  ],
+  "recent_contacts": [
+    {
+      "date": "2026-11-19",
+      "staff_role": "Development Director",
+      "contact_type": "Phone call",
+      "outcome": "Will give at year end"
+    },
+    {
+      "date": "2026-08-30",
+      "staff_role": "Development Director",
+      "contact_type": "Meeting",
+      "outcome": "Left voicemail"
+    },
+    {
+      "date": "2025-12-22",
+      "staff_role": "Development Director",
+      "contact_type": "Phone call",
+      "outcome": "Will give at year end"
+    },
+    {
+      "date": "2025-11-30",
+      "staff_role": "Donor Relations",
+      "contact_type": "Thank-you card",
+      "outcome": "Sent"
+    }
+  ]
+}

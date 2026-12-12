@@ -1,0 +1,83 @@
+# Donor Compass ranking rules. Owner: Sarai.
+#
+# How it works
+#   1. Donors matching any [[exclude]] condition are dropped.
+#   2. Every [[rules]] entry whose "when" conditions ALL match adds its points.
+#   3. Donors are sorted by total points; the top "limit" make the list.
+#   4. The action comes from the highest-scoring rule that fired.
+#   5. Each fired rule adds its "reason" line. {column} is filled from the donor's data.
+#
+# Columns you can use: run `uv run python -m donor_compass columns`.
+# Ops: flag columns -> is_true, is_false
+#      number/date columns -> eq, ne, gt, gte, lt, lte, not_null
+#      text columns -> eq, ne, in, not_null
+# Check your edits: `uv run python -m donor_compass rank`
+
+limit = 25
+
+[[exclude]]
+col = "do_not_solicit"
+op = "is_true"
+
+[[exclude]]
+col = "days_since_contact"
+op = "lt"
+value = 7
+
+[[rules]]
+id = "open_promise"
+points = 50
+action = "call"
+reason = "Said they'd give at year end {promise_age_days} days ago; no gift since"
+when = [{ col = "promise_open", op = "is_true" }]
+
+[[rules]]
+id = "card_failed"
+points = 40
+action = "call"
+reason = "Monthly gift of ${monthly_amount} stopped: card failed"
+when = [{ col = "card_failed", op = "is_true" }]
+
+[[rules]]
+id = "tour_not_given"
+points = 30
+action = "call"
+reason = "Asked for a warehouse tour; no tour logged yet"
+when = [{ col = "tour_requested_unmet", op = "is_true" }]
+
+[[rules]]
+id = "lapsed_holiday_giver"
+points = 25
+action = "call"
+reason = "Gave last holiday season, nothing yet this fiscal year (last gift ${last_gift_amount})"
+when = [
+  { col = "lapsed", op = "is_true" },
+  { col = "gave_last_holiday", op = "is_true" },
+]
+
+[[rules]]
+id = "major_lapsed"
+points = 20
+action = "visit"
+reason = "Lapsed donor with ${lifetime_giving} given since 2024"
+when = [
+  { col = "lapsed", op = "is_true" },
+  { col = "lifetime_giving", op = "gte", value = 2500 },
+]
+
+[[rules]]
+id = "new_this_season"
+points = 15
+action = "card"
+reason = "First gift on {first_gift_date}; welcome them in the first 90 days"
+when = [{ col = "new_this_season", op = "is_true" }]
+
+[[rules]]
+id = "volunteer_who_gives"
+points = 10
+action = "card"
+reason = "Volunteered {volunteer_hours} hours in the last year"
+when = [
+  { col = "volunteer_hours", op = "gte", value = 20 },
+  { col = "gift_count", op = "gte", value = 1 },
+]

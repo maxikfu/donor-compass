@@ -1,0 +1,12 @@
+services:
+  donor-compass:
+    build: .
+    image: donor-compass
+    restart: unless-stopped
+    environment:
+      DONOR_COMPASS_PUBLIC_HOST: ${DONOR_COMPASS_PUBLIC_HOST:-}
+    ports:
+      - "127.0.0.1:8766:8766"
+    volumes:
+      - ./var:/data
+      - ./config:/app/config:ro
