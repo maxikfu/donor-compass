@@ -29,10 +29,8 @@
     "tour_requested_unmet": false,
     "zip_town": "Montgomery",
     "zip_in_service_area": true,
-    "zip_food_insecurity_pct": 10.1,
     "zip_capacity_index": 0.679,
-    "zip_need_index": 0.259,
-    "local_need_line": "About 10% of adults in Montgomery (77356) report food insecurity."
+    "zip_need_index": 0.259
   },
   "recent_gifts": [
     {

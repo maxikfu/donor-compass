@@ -75,12 +75,11 @@ On the sample data: ask list 7 calls, 27 notes, 19 emails. Thank-you list 4 call
   - `reason`: one sentence, e.g. "Loyal, missing this year; $27,610 since 2024; largest gift $16,770; last gave $16,770 on 2026-06-23"
   - `channel_note`: why this channel, e.g. "rank 1 (top 10); no phone on file, so a note instead of a call"
   - `chance`, `priority`, `calculation`: the ask list's score, e.g. "0.69 x $27,610 = $19,051". These are `null` on the thank-you list.
-  - `facts`: `constituent_type`, `owner` (Donor Relations, Development Director or `unassigned`), `zip`, `zip_town`, `lifetime_giving_since_2024`, `largest_gift`, `last_gift_date`, `last_gift_amount`, `gift_count`, `days_since_contact`, `has_phone`, `has_email`, `local_need_line`
+  - `facts`: `constituent_type`, `owner` (Donor Relations, Development Director or `unassigned`), `zip`, `zip_town`, `lifetime_giving_since_2024`, `largest_gift`, `last_gift_date`, `last_gift_amount`, `gift_count`, `days_since_contact`, `has_phone`, `has_email`
 
 ### One donor (`sample-donor.json`)
 
-- `facts`: giving history (FY25/26/27 flags, monthly status, events, volunteer hours), plus ZIP context from Jorge: `zip_town`, `zip_in_service_area`, `zip_food_insecurity_pct`, `zip_capacity_index`, `zip_need_index`, `local_need_line`.
-- `local_need_line` is a ready-made talking point, e.g. "About 29% of adults in Conroe (77301) report food insecurity." It describes the ZIP code, never the donor, and the design must make that clear.
+- `facts`: giving history (FY25/26/27 flags, monthly status, events, volunteer hours), plus ZIP context from Jorge: `zip_town`, `zip_in_service_area`, `zip_capacity_index`, `zip_need_index`.
 - `recent_gifts[]` (`gift_date`, `amount`, `appeal`, `fund`, `payment_method`) and `recent_contacts[]` (`date`, `staff_role`, `contact_type`, `outcome`), newest first, up to 10 each.
 - An unknown ID returns `{error: "no donor with ID X"}`.
 
@@ -98,21 +97,20 @@ On the sample data: ask list 7 calls, 27 notes, 19 emails. Thank-you list 4 call
 `preview.html` shows it:
 - **Two boxes** act as tabs, Ask and Thank you, each with its CALL / NOTE / EMAIL counts as filter chips.
 - **Rows** show rank, ID, a channel chip, the group, giving since 2024, the last gift, and the donor's owner.
-- **A clicked row** shows why, how, the priority sum, the ZIP talking point, a few facts, the gift chart and the contact log.
+- **A clicked row** shows why, how, the priority sum, a few facts, the gift chart and the contact log.
 
 Where it's weak:
 - **Nobody's own work is pulled out.** Each donor has an owner (Donor Relations, Development Director or unassigned), but nothing says "your 6 calls this week". Unassigned donors aren't flagged.
 - **Missing phone numbers look like a channel choice.** The top 3 asks are notes only because no phone is on file. They should read as "find the number first".
 - **Ask and thank are equal tabs.** They're different jobs with different tones.
 - **The priority sum reads like jargon.** "0.69 x $27,610 = $19,051" needs plain words, or should be hidden.
-- **The talking point is buried** in the detail, though it's the most human line we have.
 - **Dark mode and mobile width** haven't been reviewed inside Claude.
 
 ## Open questions for the design
 
 1. Should the first screen group the work by owner ("my calls and notes this week"), with unassigned donors called out?
 2. How should a CALL that fell back to a NOTE because no phone is on file be shown?
-3. Should there be an "Ask Claude" button per donor, for a call script, a note draft or a thank-you email, using `sendMessage` and the reason plus the talking point?
+3. Should there be an "Ask Claude" button per donor, for a call script, a note draft or a thank-you email, using `sendMessage` and the reason?
 4. Should the priority sum be shown at all, and in what words?
 5. Inline top 10 with fullscreen for the rest, or the full 25?
 

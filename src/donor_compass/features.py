@@ -72,10 +72,8 @@ SELECT
     date_diff('day', donor.last_gift_date, as_of.day) AS days_since_gift,
     zip_context.town AS zip_town,
     zip_context.in_service_area AS zip_in_service_area,
-    zip_context.food_insecurity_pct AS zip_food_insecurity_pct,
     zip_context.capacity_index AS zip_capacity_index,
-    zip_context.need_index AS zip_need_index,
-    zip_context.local_need_line
+    zip_context.need_index AS zip_need_index
 FROM constituents AS donor
 CROSS JOIN as_of
 LEFT JOIN latest_gift ON latest_gift.constituent_id = donor.constituent_id

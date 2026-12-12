@@ -26,7 +26,6 @@ ACTION_FIELDS = (
     "days_since_contact",
     "has_phone",
     "has_email",
-    "local_need_line",
 )
 
 DETAIL_FIELDS = (
@@ -54,16 +53,13 @@ DETAIL_FIELDS = (
     "tour_requested_unmet",
     "zip_town",
     "zip_in_service_area",
-    "zip_food_insecurity_pct",
     "zip_capacity_index",
     "zip_need_index",
-    "local_need_line",
 )
 
 RANKING_ROWS = """
 SELECT constituents.*, donor_features.assigned_to AS owner,
-    donor_features.days_since_contact, donor_features.zip_town,
-    donor_features.local_need_line
+    donor_features.days_since_contact, donor_features.zip_town
 FROM constituents JOIN donor_features USING (constituent_id)
 ORDER BY constituents.constituent_id
 """

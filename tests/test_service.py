@@ -24,9 +24,8 @@ def test_call_list_has_both_lists_and_writes_the_report(tmp_path: Path) -> None:
     assert as_dict(ask)["constituent_id"] == "C1"
     assert as_dict(ask)["channel"] == "CALL"
     assert as_dict(ask)["calculation"] == "0.69 x $3,000 = $2,070"
-    assert str(as_dict(as_dict(ask)["facts"])["local_need_line"]).startswith(
-        "About 29%"
-    )
+    assert as_dict(as_dict(ask)["facts"])["zip_town"] == "Conroe"
+    assert "local_need_line" not in as_dict(as_dict(ask)["facts"])
     assert as_dict(thank)["constituent_id"] == "C2"
     assert as_dict(thank)["channel"] == "EMAIL"
     assert as_dict(payload["summary"]) == {

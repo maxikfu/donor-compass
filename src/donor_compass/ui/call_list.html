@@ -70,11 +70,6 @@
   .owner.none::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 50%; border: 1.5px solid var(--text-2); vertical-align: 1px; }
 
   .detail { padding: 16px 16px 20px; background: var(--raised); border-top: 1px solid var(--line); }
-  .talk { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; align-items: baseline; }
-  .talk .pct { font-size: 28px; line-height: 32px; font-weight: 500; font-variant-numeric: tabular-nums; }
-  .talk .line { font-size: 15px; line-height: 22px; }
-  .talk .note { grid-column: 1 / -1; font-size: 12px; line-height: 16px; color: var(--muted); margin-top: 4px; }
-  .talk.plain { grid-template-columns: 1fr; }
   .section { margin-top: 20px; }
   .label { font-size: 12px; line-height: 16px; color: var(--muted); margin-bottom: 4px; }
   .fallback { border-left: 2px solid var(--accent); padding-left: 12px; }
@@ -112,8 +107,7 @@
     .main .last { display: none; }
     .channel { text-align: right; }
     .detail { padding: 16px 12px; }
-    .talk { grid-template-columns: 1fr; }
-  }
+    }
 </style>
 </head>
 <body>
@@ -177,15 +171,6 @@ function listCard(key) {
   </div>`;
 }
 
-function talkingPoint(line) {
-  if (!line) return "";
-  const found = /^About (\d+(?:\.\d+)?)% of adults in (.+?) report food insecurity\.?$/.exec(line);
-  const note = `<div class="note">Area figure for the ZIP code, not about this donor</div>`;
-  if (!found) return `<div class="talk plain"><div class="line">${esc(line)}</div>${note}</div>`;
-  return `<div class="talk"><div class="pct">${esc(found[1])}%</div>
-    <div class="line">of adults in ${esc(found[2])} report food insecurity</div>${note}</div>`;
-}
-
 function giftChart(gifts) {
   if (!gifts.length) return `<div class="sub">No gifts on record</div>`;
   const ordered = [...gifts].reverse();
@@ -230,7 +215,6 @@ function detailHtml(entry, d) {
          <li><time>${day(c.date)}</time><span>${esc(c.contact_type)} by ${esc(c.staff_role)}, ${esc(String(c.outcome).toLowerCase())}</span></li>`).join("")}</ul>`
          : `<div class="sub">No contacts logged</div>`}</div>`;
   return `<div class="detail">
-    ${talkingPoint(f.local_need_line)}
     <div class="section"><div class="label">How to reach out</div>${howHtml(entry)}</div>
     <div class="section"><div class="label">Giving</div><div>${esc(entry.reason).replace(/\d{4}-\d{2}-\d{2}/g, day)}</div></div>
     ${priorityHtml(entry)}
@@ -289,7 +273,7 @@ function render() {
       ${unowned ? `<span class="flag">${unowned} with no owner yet</span>` : ""}
     </div>
     <div class="rows">${donors.map(rowHtml).join("") || `<div class="empty">No ${filter ? CHANNEL_WORDS[filter][1] : "donors"} in the top ${all.length}</div>`}</div>
-    <div class="foot">Donor IDs only. Click a donor for the talking point and history. A person decides every contact.</div>`;
+    <div class="foot">Donor IDs only. Click a donor for the reason and history. A person decides every contact.</div>`;
 }
 
 root.addEventListener("click", async (event) => {

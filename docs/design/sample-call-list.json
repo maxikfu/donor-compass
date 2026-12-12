@@ -43,8 +43,7 @@
         "gift_count": 3,
         "days_since_contact": 79,
         "has_phone": false,
-        "has_email": true,
-        "local_need_line": "About 9% of adults in The Woodlands (77381) report food insecurity."
+        "has_email": true
       }
     },
     {
@@ -71,8 +70,7 @@
         "gift_count": 2,
         "days_since_contact": 73,
         "has_phone": false,
-        "has_email": true,
-        "local_need_line": "About 14% of adults in Pinehurst (77362) report food insecurity."
+        "has_email": true
       }
     },
     {
@@ -99,8 +97,7 @@
         "gift_count": 3,
         "days_since_contact": 49,
         "has_phone": false,
-        "has_email": true,
-        "local_need_line": "About 29% of adults in Conroe (77301) report food insecurity."
+        "has_email": true
       }
     },
     {
@@ -127,8 +124,7 @@
         "gift_count": 1,
         "days_since_contact": 207,
         "has_phone": true,
-        "has_email": false,
-        "local_need_line": "About 10% of adults in Montgomery (77356) report food insecurity."
+        "has_email": false
       }
     },
     {
@@ -155,8 +151,7 @@
         "gift_count": 3,
         "days_since_contact": 214,
         "has_phone": true,
-        "has_email": true,
-        "local_need_line": "About 8% of adults in Conroe (77384) report food insecurity."
+        "has_email": true
       }
     },
     {
@@ -183,8 +178,7 @@
         "gift_count": 2,
         "days_since_contact": 37,
         "has_phone": true,
-        "has_email": false,
-        "local_need_line": "About 11% of adults in The Woodlands (77380) report food insecurity."
+        "has_email": false
       }
     },
     {
@@ -211,8 +205,7 @@
         "gift_count": 2,
         "days_since_contact": 164,
         "has_phone": true,
-        "has_email": true,
-        "local_need_line": "About 20% of adults in Conroe (77303) report food insecurity."
+        "has_email": true
       }
     },
     {
@@ -239,8 +232,7 @@
         "gift_count": 2,
         "days_since_contact": 144,
         "has_phone": true,
-        "has_email": true,
-        "local_need_line": "About 10% of adults in Montgomery (77316) report food insecurity."
+        "has_email": true
       }
     },
     {
@@ -267,8 +259,7 @@
         "gift_count": 2,
         "days_since_contact": 573,
         "has_phone": true,
-        "has_email": true,
-        "local_need_line": "About 13% of adults in Conroe (77304) report food insecurity."
+        "has_email": true
       }
     },
     {
@@ -295,8 +286,7 @@
         "gift_count": 3,
         "days_since_contact": 175,
         "has_phone": true,
-        "has_email": true,
-        "local_need_line": "About 13% of adults in Magnolia (77354) report food insecurity."
+        "has_email": true
       }
     },
     {
@@ -323,8 +313,7 @@
         "gift_count": 3,
         "days_since_contact": 532,
         "has_phone": false,
-        "has_email": false,
-        "local_need_line": "About 13% of adults in Magnolia (77354) report food insecurity."
+        "has_email": false
       }
     },
     {
@@ -351,8 +340,7 @@
         "gift_count": 2,
         "days_since_contact": 658,
         "has_phone": true,
-        "has_email": true,
-        "local_need_line": "About 12% of adults in Spring (77386) report food insecurity."
+        "has_email": true
       }
     },
     {
@@ -379,8 +367,7 @@
         "gift_count": 2,
         "days_since_contact": 127,
         "has_phone": true,
-        "has_email": true,
-        "local_need_line": "About 13% of adults in Conroe (77385) report food insecurity."
+        "has_email": true
       }
     },
     {
@@ -407,8 +394,7 @@
         "gift_count": 3,
         "days_since_contact": 371,
         "has_phone": true,
-        "has_email": true,
-        "local_need_line": "About 21% of adults in Porter (77365) report food insecurity."
+        "has_email": true
       }
     },
     {
@@ -435,8 +421,7 @@
         "gift_count": 3,
         "days_since_contact": 343,
         "has_phone": true,
-        "has_email": true,
-        "local_need_line": "About 12% of adults in Spring (77386) report food insecurity."
+        "has_email": true
       }
     },
     {
@@ -463,8 +448,7 @@
         "gift_count": 1,
         "days_since_contact": 273,
         "has_phone": true,
-        "has_email": true,
-        "local_need_line": "About 21% of adults in Porter (77365) report food insecurity."
+        "has_email": true
       }
     },
     {
@@ -491,8 +475,7 @@
         "gift_count": 2,
         "days_since_contact": 206,
         "has_phone": false,
-        "has_email": true,
-        "local_need_line": "About 13% of adults in Magnolia (77354) report food insecurity."
+        "has_email": true
       }
     },
     {
@@ -519,8 +502,7 @@
         "gift_count": 3,
         "days_since_contact": 306,
         "has_phone": false,
-        "has_email": false,
-        "local_need_line": "About 19% of adults in Conroe (77302) report food insecurity."
+        "has_email": false
       }
     },
     {
@@ -547,8 +529,7 @@
         "gift_count": 2,
         "days_since_contact": 62,
         "has_phone": true,
-        "has_email": true,
-        "local_need_line": "About 8% of adults in Conroe (77384) report food insecurity."
+        "has_email": true
       }
     },
     {
@@ -575,8 +556,7 @@
         "gift_count": 1,
         "days_since_contact": 191,
         "has_phone": true,
-        "has_email": true,
-        "local_need_line": "About 29% of adults in Conroe (77301) report food insecurity."
+        "has_email": true
       }
     },
     {
@@ -603,8 +583,7 @@
         "gift_count": 4,
         "days_since_contact": 19,
         "has_phone": true,
-        "has_email": true,
-        "local_need_line": "About 11% of adults in The Woodlands (77380) report food insecurity."
+        "has_email": true
       }
     },
     {
@@ -631,8 +610,7 @@
         "gift_count": 3,
         "days_since_contact": 198,
         "has_phone": true,
-        "has_email": true,
-        "local_need_line": "About 14% of adults in Magnolia (77355) report food insecurity."
+        "has_email": true
       }
     },
     {
@@ -659,8 +637,7 @@
         "gift_count": 3,
         "days_since_contact": 232,
         "has_phone": true,
-        "has_email": true,
-        "local_need_line": "About 22% of adults in Katy (77449) report food insecurity."
+        "has_email": true
       }
     },
     {
@@ -687,8 +664,7 @@
         "gift_count": 2,
         "days_since_contact": 286,
         "has_phone": true,
-        "has_email": true,
-        "local_need_line": "About 11% of adults in Spring (77389) report food insecurity."
+        "has_email": true
       }
     },
     {
@@ -715,8 +691,7 @@
         "gift_count": 5,
         "days_since_contact": 22,
         "has_phone": true,
-        "has_email": true,
-        "local_need_line": "About 10% of adults in Dallas (Downtown) (75201) report food insecurity."
+        "has_email": true
       }
     }
   ],
@@ -745,8 +720,7 @@
         "gift_count": 3,
         "days_since_contact": null,
         "has_phone": true,
-        "has_email": true,
-        "local_need_line": "About 19% of adults in Conroe (77302) report food insecurity."
+        "has_email": true
       }
     },
     {
@@ -773,8 +747,7 @@
         "gift_count": 3,
         "days_since_contact": 99,
         "has_phone": true,
-        "has_email": false,
-        "local_need_line": "About 9% of adults in The Woodlands (77381) report food insecurity."
+        "has_email": false
       }
     },
     {
@@ -801,8 +774,7 @@
         "gift_count": 3,
         "days_since_contact": 29,
         "has_phone": true,
-        "has_email": true,
-        "local_need_line": "About 13% of adults in Conroe (77304) report food insecurity."
+        "has_email": true
       }
     },
     {
@@ -829,8 +801,7 @@
         "gift_count": 3,
         "days_since_contact": 56,
         "has_phone": true,
-        "has_email": true,
-        "local_need_line": "About 29% of adults in Conroe (77301) report food insecurity."
+        "has_email": true
       }
     },
     {
@@ -857,8 +828,7 @@
         "gift_count": 3,
         "days_since_contact": 101,
         "has_phone": false,
-        "has_email": true,
-        "local_need_line": "About 12% of adults in Spring (77386) report food insecurity."
+        "has_email": true
       }
     },
     {
@@ -885,8 +855,7 @@
         "gift_count": 3,
         "days_since_contact": 36,
         "has_phone": false,
-        "has_email": true,
-        "local_need_line": "About 23% of adults in New Caney (77357) report food insecurity."
+        "has_email": true
       }
     },
     {
@@ -913,8 +882,7 @@
         "gift_count": 4,
         "days_since_contact": 18,
         "has_phone": true,
-        "has_email": false,
-        "local_need_line": "About 9% of adults in The Woodlands (77381) report food insecurity."
+        "has_email": false
       }
     },
     {
@@ -941,8 +909,7 @@
         "gift_count": 2,
         "days_since_contact": 25,
         "has_phone": true,
-        "has_email": true,
-        "local_need_line": "About 11% of adults in The Woodlands (77380) report food insecurity."
+        "has_email": true
       }
     },
     {
@@ -969,8 +936,7 @@
         "gift_count": 5,
         "days_since_contact": 276,
         "has_phone": true,
-        "has_email": true,
-        "local_need_line": "About 23% of adults in New Caney (77357) report food insecurity."
+        "has_email": true
       }
     },
     {
@@ -997,8 +963,7 @@
         "gift_count": 3,
         "days_since_contact": 17,
         "has_phone": true,
-        "has_email": true,
-        "local_need_line": "About 10% of adults in Dallas (Downtown) (75201) report food insecurity."
+        "has_email": true
       }
     },
     {
@@ -1025,8 +990,7 @@
         "gift_count": 3,
         "days_since_contact": null,
         "has_phone": true,
-        "has_email": true,
-        "local_need_line": "About 23% of adults in New Caney (77357) report food insecurity."
+        "has_email": true
       }
     },
     {
@@ -1053,8 +1017,7 @@
         "gift_count": 2,
         "days_since_contact": 3,
         "has_phone": true,
-        "has_email": true,
-        "local_need_line": "About 21% of adults in Willis (77378) report food insecurity."
+        "has_email": true
       }
     },
     {
@@ -1081,8 +1044,7 @@
         "gift_count": 2,
         "days_since_contact": 91,
         "has_phone": true,
-        "has_email": true,
-        "local_need_line": "About 11% of adults in Spring (77389) report food insecurity."
+        "has_email": true
       }
     },
     {
@@ -1109,8 +1071,7 @@
         "gift_count": 5,
         "days_since_contact": 161,
         "has_phone": false,
-        "has_email": true,
-        "local_need_line": "About 21% of adults in Willis (77378) report food insecurity."
+        "has_email": true
       }
     },
     {
@@ -1137,8 +1098,7 @@
         "gift_count": 3,
         "days_since_contact": 15,
         "has_phone": true,
-        "has_email": false,
-        "local_need_line": "About 11% of adults in Spring (77389) report food insecurity."
+        "has_email": false
       }
     },
     {
@@ -1165,8 +1125,7 @@
         "gift_count": 3,
         "days_since_contact": 9,
         "has_phone": false,
-        "has_email": true,
-        "local_need_line": "About 21% of adults in Willis (77378) report food insecurity."
+        "has_email": true
       }
     },
     {
@@ -1193,8 +1152,7 @@
         "gift_count": 5,
         "days_since_contact": 345,
         "has_phone": true,
-        "has_email": false,
-        "local_need_line": "About 11% of adults in Spring (77389) report food insecurity."
+        "has_email": false
       }
     },
     {
@@ -1221,8 +1179,7 @@
         "gift_count": 2,
         "days_since_contact": 545,
         "has_phone": true,
-        "has_email": false,
-        "local_need_line": "About 12% of adults in Spring (77386) report food insecurity."
+        "has_email": false
       }
     },
     {
@@ -1249,8 +1206,7 @@
         "gift_count": 3,
         "days_since_contact": 6,
         "has_phone": true,
-        "has_email": false,
-        "local_need_line": "About 23% of adults in New Caney (77357) report food insecurity."
+        "has_email": false
       }
     },
     {
@@ -1277,8 +1233,7 @@
         "gift_count": 33,
         "days_since_contact": 26,
         "has_phone": true,
-        "has_email": false,
-        "local_need_line": "About 21% of adults in Willis (77378) report food insecurity."
+        "has_email": false
       }
     },
     {
@@ -1305,8 +1260,7 @@
         "gift_count": 6,
         "days_since_contact": 309,
         "has_phone": true,
-        "has_email": true,
-        "local_need_line": "About 14% of adults in Magnolia (77355) report food insecurity."
+        "has_email": true
       }
     },
     {
@@ -1333,8 +1287,7 @@
         "gift_count": 6,
         "days_since_contact": 12,
         "has_phone": false,
-        "has_email": true,
-        "local_need_line": "About 21% of adults in Porter (77365) report food insecurity."
+        "has_email": true
       }
     },
     {
@@ -1361,8 +1314,7 @@
         "gift_count": 5,
         "days_since_contact": 66,
         "has_phone": true,
-        "has_email": true,
-        "local_need_line": "About 21% of adults in Willis (77378) report food insecurity."
+        "has_email": true
       }
     },
     {
@@ -1389,8 +1341,7 @@
         "gift_count": 5,
         "days_since_contact": 6,
         "has_phone": true,
-        "has_email": true,
-        "local_need_line": "About 8% of adults in Conroe (77384) report food insecurity."
+        "has_email": true
       }
     },
     {
@@ -1417,8 +1368,7 @@
         "gift_count": 5,
         "days_since_contact": 78,
         "has_phone": false,
-        "has_email": true,
-        "local_need_line": "About 8% of adults in The Woodlands (77382) report food insecurity."
+        "has_email": true
       }
     }
   ]
