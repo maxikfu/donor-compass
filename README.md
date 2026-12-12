@@ -104,7 +104,6 @@ docker build -t donor-compass .
       "command": "docker",
       "args": ["run", "-i", "--rm",
                "-v", "/Users/YOU/Donor Compass:/data",
-               "-v", "/path/to/donor-compass/config:/app/config:ro",
                "donor-compass", "serve"]
     }
   }
@@ -126,7 +125,7 @@ docker run --rm -v "/Users/YOU/Donor Compass:/data" -v "/path/to/exports:/seed:r
 3. **Priority** = the pattern's `chance` × lifetime giving since 2024, highest first.
 4. **Channel:** by rank on the ask list (`ask_channel_by_rank`), by gift size on the thank-you list (`thank_channel_by_gift`). No phone or no email on file means a note instead.
 
-Run `uv run python -m donor_compass rank` to see the result. A mistake in the file is reported by name (*"patterns.yes,yes.chance: must be between 0 and 1"*). The tests read the shipped file, so a broken one can't be merged. On a real export, recompute the chances with Sarai's backtest and update `patterns`.
+Run `uv run python -m donor_compass rank` to see the result. The Docker image carries its own copy of the file, so run `docker compose up -d --build` after an edit. A mistake in the file is reported by name (*"patterns.yes,yes.chance: must be between 0 and 1"*). The tests read the shipped file, so a broken one can't be merged. On a real export, recompute the chances with Sarai's backtest and update `patterns`.
 
 **ZIP context (Jorge): drop `zip_context.csv` in the folder like any export.** It holds public, area-level data per ZIP code (CDC PLACES, IRS SOI), never anything about a person. Its `local_need_line` shows in each donor's detail as a talking point, for example *"About 29% of adults in Conroe (77301) report food insecurity."* ZIP data is not used in the ranking.
 

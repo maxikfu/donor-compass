@@ -9,4 +9,3 @@ services:
       - "127.0.0.1:8766:8766"
     volumes:
       - ./var:/data
-      - ./config:/app/config:ro

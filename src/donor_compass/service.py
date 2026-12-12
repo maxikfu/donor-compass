@@ -162,7 +162,12 @@ def status(connection: duckdb.DuckDBPyConnection) -> Payload:
 
 
 def load_model(workspace: Workspace) -> Model:
-    return parse_model(workspace.model.read_text(encoding="utf-8"))
+    try:
+        text = workspace.model.read_text(encoding="utf-8")
+    except FileNotFoundError as error:
+        message = f"can't find the ranking settings file at {workspace.model}"
+        raise ModelError(message) from error
+    return parse_model(text)
 
 
 def action_entry(action: Action, row: Row) -> Payload:

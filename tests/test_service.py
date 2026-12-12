@@ -61,6 +61,15 @@ def test_call_list_reports_model_problems(tmp_path: Path) -> None:
     }
 
 
+def test_call_list_reports_a_missing_model_file(tmp_path: Path) -> None:
+    missing = tmp_path / "nowhere" / "model_config.json"
+    payload = service.call_list_payload(ready_workspace(tmp_path / "home", missing))
+    assert payload == {
+        "error": "ranking settings have problems",
+        "problems": [f"can't find the ranking settings file at {missing}"],
+    }
+
+
 def test_donor_payload(tmp_path: Path) -> None:
     current = ready_workspace(tmp_path)
     payload = parse(service.to_json(service.donor_payload(current, "C1")))
