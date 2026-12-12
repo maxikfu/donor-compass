@@ -34,7 +34,6 @@ class Model:
     thank_call_gift: float
     thank_call_lifetime: float
     thank_note_gift: float
-    who: dict[Channel, str]
 
 
 PATTERN_KEYS: dict[str, PatternKey] = {
@@ -129,7 +128,6 @@ def parse_model(json_text: str) -> Model:
     pool = read.section(root, "pool")
     ask = read.section(root, "ask_channel_by_rank")
     thank = read.section(root, "thank_channel_by_gift")
-    who = read.section(root, "who")
     call_up_to_rank, note_up_to_rank = read.ranks(ask)
     model = Model(
         min_lifetime=read.number(pool, "pool", "min_lifetime_giving"),
@@ -146,7 +144,6 @@ def parse_model(json_text: str) -> Model:
         thank_note_gift=read.number(
             thank, "thank_channel_by_gift", "NOTE_if_gift_at_least"
         ),
-        who={channel: read.text(who, "who", channel.value) for channel in Channel},
     )
     if read.problems:
         raise ModelError("\n".join(read.problems))

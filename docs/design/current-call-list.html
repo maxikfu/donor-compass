@@ -145,7 +145,7 @@ function detailHtml(entry, d) {
          : `<div class="sub">No contacts logged.</div>`}`;
   return `<div class="detail">
     <h3>Why</h3><div>${esc(entry.reason)}</div>
-    <h3>How</h3><div>${esc(entry.channel)} by ${esc(entry.who)}: ${esc(entry.channel_note)}</div>
+    <h3>How</h3><div>${esc(entry.channel)}: ${esc(entry.channel_note)}</div>
     ${entry.calculation ? `<h3>Priority</h3><div>${esc(entry.calculation)} (chance they give again × giving since 2024)</div>` : ""}
     ${f.local_need_line ? `<div class="talk"><b>Talking point</b><br>${esc(f.local_need_line)} <span class="sub">(area data for the ZIP code, not about the donor)</span></div>` : ""}
     <div class="facts">
@@ -169,7 +169,7 @@ function render() {
   const all = data[tab];
   const donors = all.filter((d) => !filter || d.channel === filter);
   root.innerHTML = `
-    <h1>CEO outreach this week</h1>
+    <h1>Donor outreach this week</h1>
     <div class="sub">Major donors · data as of ${esc(data.status.data_as_of)}</div>
     <div class="summary">${summaryBox("ask")}${summaryBox("thank")}</div>
     <div class="filter">Showing the ${LISTS[tab].toLowerCase()} list${filter ? `, ${esc(filter)} only · <button data-clear>show all</button>` : ""}${all.length < data.summary[tab].total ? ` · top ${all.length} of ${data.summary[tab].total}` : ""}</div>
@@ -179,8 +179,8 @@ function render() {
         <div class="id">${esc(d.constituent_id)}</div>
         <div class="chipcell"><span class="chip ${esc(d.channel.toLowerCase())}">${esc(d.channel)}</span></div>
         <div class="why"><div class="first">${esc(d.group)} · ${money(d.facts.lifetime_giving_since_2024)} since 2024</div>
-          <div class="more">Last gave ${money(d.facts.last_gift_amount)} on ${esc(d.facts.last_gift_date)} · ${esc(d.facts.owner)}</div></div>
-        <div class="who">${esc(d.who)}</div>
+          <div class="more">Last gave ${money(d.facts.last_gift_amount)} on ${esc(d.facts.last_gift_date)}</div></div>
+        <div class="who">${esc(d.facts.owner)}</div>
         ${open === d.constituent_id ? detailHtml(d, details.get(d.constituent_id)) : ""}
       </div>`).join("") || `<div class="empty">No donors match this filter.</div>`}
     </div>

@@ -21,7 +21,6 @@ TIGHT = Model(
     thank_call_gift=5000,
     thank_call_lifetime=10000,
     thank_note_gift=1000,
-    who={Channel.CALL: "CEO", Channel.NOTE: "CEO (signed)", Channel.EMAIL: "Staff"},
 )
 
 
@@ -94,7 +93,6 @@ def test_ask_order_and_channel_by_rank() -> None:
     )
     assert ids(asks) == ["loyal_big", "loyal_small", "lapsed"]
     assert [a.channel for a in asks] == [Channel.CALL, Channel.NOTE, Channel.EMAIL]
-    assert [a.who for a in asks] == ["CEO", "CEO (signed)", "Staff"]
     assert asks[0].channel_note == "rank 1 (top 1)"
     assert asks[2].channel_note == "rank 3"
     assert asks[2].message_type == "WIN_BACK"

@@ -34,7 +34,6 @@ class Action:
     rank: int
     donor: Donor
     channel: Channel
-    who: str
     message_type: str
     group: str
     reason: str
@@ -122,7 +121,6 @@ def asked(donor: Donor, model: Model) -> Action | None:
         rank=0,
         donor=donor,
         channel=Channel.EMAIL,
-        who="",
         message_type=pattern.message_type,
         group=pattern.group,
         reason=(
@@ -141,7 +139,6 @@ def thanked(donor: Donor) -> Action:
         rank=0,
         donor=donor,
         channel=Channel.EMAIL,
-        who="",
         message_type="THANK_YOU",
         group="Already gave this year",
         reason=(
@@ -159,13 +156,9 @@ def by_thank_order(action: Action) -> tuple[int, int]:
     return THANK_ORDER[action.channel], -round(action.donor.last_gift_amount)
 
 
-def placed(
-    action: Action, rank: int, chosen: tuple[Channel, str], model: Model
-) -> Action:
+def placed(action: Action, rank: int, chosen: tuple[Channel, str]) -> Action:
     channel, note = reachable(action.donor, chosen)
-    return replace(
-        action, rank=rank, channel=channel, channel_note=note, who=model.who[channel]
-    )
+    return replace(action, rank=rank, channel=channel, channel_note=note)
 
 
 def rank(rows: list[Row], model: Model) -> tuple[list[Action], list[Action]]:
@@ -182,12 +175,11 @@ def rank(rows: list[Row], model: Model) -> tuple[list[Action], list[Action]]:
             asks.append(ask)
     asks.sort(key=by_priority)
     ranked_asks = [
-        placed(action, number, ask_channel(number, model), model)
+        placed(action, number, ask_channel(number, model))
         for number, action in enumerate(asks, 1)
     ]
     channelled = [
-        placed(action, 0, thank_channel(action.donor, model), model)
-        for action in thanks
+        placed(action, 0, thank_channel(action.donor, model)) for action in thanks
     ]
     channelled.sort(key=by_thank_order)
     ranked_thanks = [

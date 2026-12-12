@@ -4,7 +4,7 @@ from typing import cast
 
 import pytest
 
-from donor_compass.model import Channel, ModelError, parse_model
+from donor_compass.model import ModelError, parse_model
 from tests.json_view import as_dict
 
 SHIPPED = (Path(__file__).parents[1] / "config" / "model_config.json").read_text()
@@ -27,7 +27,7 @@ def test_shipped_model_reads() -> None:
     assert model.min_lifetime == 2500
     assert model.patterns[True, True].chance == 0.69
     assert model.call_up_to_rank == 10
-    assert model.who[Channel.EMAIL].startswith("Development staff")
+    assert model.thank_note_gift == 1000
 
 
 def test_not_json_or_not_an_object() -> None:
@@ -41,7 +41,6 @@ def test_every_problem_is_named() -> None:
             pool={"min_lifetime_giving": "lots", "min_largest_gift": True},
             patterns={"description": "x", "maybe,yes": {}, "yes,yes": {"chance": 2}},
             ask_channel_by_rank={"CALL_up_to_rank": 10, "NOTE_up_to_rank": 0},
-            who={"CALL": "CEO", "NOTE": " "},
         )
     )
     assert found == [
@@ -52,18 +51,15 @@ def test_every_problem_is_named() -> None:
         "patterns.yes,yes.chance: must be between 0 and 1",
         "patterns.yes,yes.group: must be some text",
         "patterns.yes,yes.message_type: must be some text",
-        "who.NOTE: must be some text",
-        "who.EMAIL: must be some text",
     ]
 
 
 def test_missing_sections_and_rank_order() -> None:
-    assert problems(edited(patterns={"description": "none"}, who=None)) == [
-        "who: add this section",
+    assert problems(edited(patterns={"description": "none"}, pool=None)) == [
+        "pool: add this section",
+        "pool.min_lifetime_giving: must be a number",
+        "pool.min_largest_gift: must be a number",
         "patterns: add at least one giving pattern",
-        "who.CALL: must be some text",
-        "who.NOTE: must be some text",
-        "who.EMAIL: must be some text",
     ]
     assert problems(
         edited(ask_channel_by_rank={"CALL_up_to_rank": 10, "NOTE_up_to_rank": 5})

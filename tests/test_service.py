@@ -41,8 +41,8 @@ def test_call_list_has_both_lists_and_writes_the_report(tmp_path: Path) -> None:
         ["ASK", "1", "C1", "CALL"],
         ["THANK", "1", "C2", "EMAIL"],
     ]
-    assert rows[1][16:22] == ["yes", "yes", "no", "yes", "yes", "no"]
-    assert rows[2][9] == ""
+    assert rows[1][15:21] == ["yes", "yes", "no", "yes", "yes", "no"]
+    assert rows[2][8] == ""
 
 
 def test_call_list_limit_applies_per_list(tmp_path: Path) -> None:

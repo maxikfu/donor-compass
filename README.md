@@ -2,7 +2,7 @@
 
 A weekly "who to contact and why" list for the Montgomery County Food Bank's development team, inside Claude Desktop.
 
-It reads the Raiser's Edge exports staff already run (donors, gifts, contact log, appeals) and builds the CEO's two lists of major donors: an **ask list** (no gift yet this fiscal year) and a **thank-you list** (already gave). Each donor gets one channel (CALL, NOTE or EMAIL), who does it, and a reason, such as *"Loyal, missing this year; $27,610 since 2024; largest gift $16,770"*. It is read-only: nothing is written back to Raiser's Edge, and a person decides every contact.
+It reads the Raiser's Edge exports staff already run (donors, gifts, contact log, appeals) and builds two lists of major donors: an **ask list** (no gift yet this fiscal year) and a **thank-you list** (already gave). Each donor gets one channel (CALL, NOTE or EMAIL), its owner from Raiser's Edge, and a reason, such as *"Loyal, missing this year; $27,610 since 2024; largest gift $16,770"*. It is read-only: nothing is written back to Raiser's Edge, and a person decides every contact.
 
 **Owner at the food bank:** Director of Development (proposed).
 

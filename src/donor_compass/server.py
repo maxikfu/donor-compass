@@ -13,12 +13,13 @@ from donor_compass.workspace import Workspace
 READ_ONLY = ToolAnnotations(read_only_hint=True, open_world_hint=False)
 
 INSTRUCTIONS = (
-    "Donor Compass ranks the food bank's major donors for the CEO: an ask list "
+    "Donor Compass ranks the food bank's major donors for outreach: an ask list "
     "(no gift yet this fiscal year) and a thank-you list (already gave), each donor "
-    "with one channel (CALL, NOTE or EMAIL) and who does it. It works on donor IDs, "
-    "never names: staff look names up in Raiser's Edge. Prefer show_call_list when "
-    "the user wants to see who to contact. Data is loaded outside this chat by "
-    "staff; never ask the user to paste or attach export files."
+    "with one channel (CALL, NOTE or EMAIL) and the staff owner from Raiser's Edge. "
+    "It works on donor IDs, never names: staff look names up in Raiser's Edge. "
+    "Prefer show_call_list when the user wants to see who to contact. Data is "
+    "loaded outside this chat by staff; never ask the user to paste or attach "
+    "export files."
 )
 
 
@@ -78,9 +79,9 @@ def build(workspace: Workspace) -> MCPServer[None]:
         name="show_call_list",
         title="Show call list",
         description=(
-            "Opens the interactive CEO call list: the ask list and the thank-you "
-            "list, ranked, each donor with a channel (CALL, NOTE or EMAIL), who does "
-            "it and why, plus each donor's gift and contact history on click."
+            "Opens the interactive outreach list: the ask list and the thank-you "
+            "list, ranked, each donor with a channel (CALL, NOTE or EMAIL), its "
+            "owner and why, plus each donor's gift and contact history on click."
         ),
         annotations=READ_ONLY,
     )(tools.show_call_list)
@@ -92,7 +93,7 @@ def build(workspace: Workspace) -> MCPServer[None]:
         name="list_donors_to_contact",
         description=(
             "The ask list and thank-you list as JSON, by constituent ID: rank, "
-            "channel, who, message type, reason, and the priority calculation."
+            "channel, owner, message type, reason, and the priority calculation."
         ),
         annotations=READ_ONLY,
     )
