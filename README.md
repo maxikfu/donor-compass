@@ -2,7 +2,7 @@
 
 A weekly "who to contact and why" list for the Montgomery County Food Bank's development team, inside Claude Desktop.
 
-It reads the Raiser's Edge exports staff already run (donors, gifts, contact log, appeals), ranks donors with rules the team can edit, and gives each donor an action (call, card, visit) and a one-line reason, such as *"Said they'd give at year end 22 days ago; no gift since"*. It is read-only: nothing is written back to Raiser's Edge, and a person decides every contact.
+It reads the Raiser's Edge exports staff already run (donors, gifts, contact log, appeals) and builds the CEO's two lists of major donors: an **ask list** (no gift yet this fiscal year) and a **thank-you list** (already gave). Each donor gets one channel (CALL, NOTE or EMAIL), who does it, and a reason, such as *"Loyal, missing this year; $27,610 since 2024; largest gift $16,770"*. It is read-only: nothing is written back to Raiser's Edge, and a person decides every contact.
 
 **Owner at the food bank:** Director of Development (proposed).
 
@@ -39,7 +39,7 @@ Three read-only tools. The MCP server runs **locally** on the staff laptop over 
 | Tool | What it shows |
 |---|---|
 | `show_call_list` | **Interactive dashboard**: suggested actions, why donors are on the list (click to filter), the ranked list, and each donor's gifts and contacts on click |
-| `list_donors_to_contact` | The same ranked list as JSON, for Claude to reason over |
+| `list_donors_to_contact` | The same two lists as JSON, for Claude to reason over |
 | `get_donor` | One donor's giving summary, recent gifts and contacts |
 
 There is **no tool for loading data**. Claude can't add, read or upload files.
@@ -70,11 +70,10 @@ uv run python -m donor_compass rank
 |---|---|
 | `load [FOLDER]` | Copies recognized exports from FOLDER (optional) into the drop folder, then loads them |
 | `rank` | Loads new exports, ranks donors, prints JSON, writes `Reports/call-list-<date>.csv` |
-| `columns` | Lists the columns ranking rules can use |
 | `serve` | Runs the MCP server for Claude Desktop (local stdio) |
 | `serve-http` | Runs the MCP server over HTTP at `/mcp`, for connectors (the Docker default) |
 
-Settings come from environment variables: `DONOR_COMPASS_HOME` sets the working folder (default `./var`) and `DONOR_COMPASS_RULES` sets the rules file (default `config/ranking.toml`).
+Settings come from environment variables: `DONOR_COMPASS_HOME` sets the working folder (default `./var`) and `DONOR_COMPASS_MODEL` sets the ranking settings (default `config/model_config.json`).
 
 ### Connect Claude Desktop
 
@@ -120,25 +119,23 @@ docker run --rm -v "/Users/YOU/Donor Compass:/data" -v "/path/to/exports:/seed:r
 
 ## For the team: changing things safely
 
-**Ranking rules (Sarai): edit `config/ranking.toml` only.** Every rule has `when` conditions, `points`, an `action` and a `reason` template. Run `uv run python -m donor_compass rank` to see the result. A typo in a column name is reported with a suggestion (*"unknown column 'lifetime_givin' (did you mean lifetime_giving?)"*). The test suite also checks the shipped rules file, so a broken rule can't be merged.
+**Ranking (Sarai): edit `config/model_config.json` only.** It holds every number in the 4 steps:
 
-**Neighborhood data (Jorge): produce one CSV and drop it in the folder like any export:**
+1. **Pool:** lifetime giving since 2024 of at least `pool.min_lifetime_giving`, or one gift of at least `pool.min_largest_gift`.
+2. **Lists:** gave this fiscal year → thank-you list. Do-not-solicit donors are never asked. Everyone else is matched to a giving pattern (`patterns`, keyed by gave FY25 and FY26).
+3. **Priority** = the pattern's `chance` × lifetime giving since 2024, highest first.
+4. **Channel:** by rank on the ask list (`ask_channel_by_rank`), by gift size on the thank-you list (`thank_channel_by_gift`). No phone or no email on file means a note instead.
 
-```
-zip,zip_median_income,zip_pct_bachelors,zip_median_home_value
-77301,58000,24.1,215000
-```
+Run `uv run python -m donor_compass rank` to see the result. A mistake in the file is reported by name (*"patterns.yes,yes.chance: must be between 0 and 1"*). The tests read the shipped file, so a broken one can't be merged. On a real export, recompute the chances with Sarai's backtest and update `patterns`.
 
-Use public US Census ACS figures, **by ZIP code only. Never look up individual people.** The values show up as `zip_*` columns that rules can use.
-
-**New signals (developers):** add a column to the `donor_features` view in `src/donor_compass/features.py`. It becomes usable in rules right away.
+**ZIP context (Jorge): drop `zip_context.csv` in the folder like any export.** It holds public, area-level data per ZIP code (CDC PLACES, IRS SOI), never anything about a person. Its `local_need_line` shows in each donor's detail as a talking point, for example *"About 29% of adults in Conroe (77301) report food insecurity."* ZIP data is not used in the ranking.
 
 ## How it fits together
 
 ```
 Drop exports here/ ──▶ ingest (detect by header, validate, merge) ──▶ DuckDB snapshot
                                                                          │
-                         config/ranking.toml ──▶ rank ◀── donor_features view
+              config/model_config.json ──▶ ranking ◀── constituents + donor_features
                                                    │
                          MCP tools (IDs only) ◀────┴────▶ Reports/call-list-<date>.csv
 ```
@@ -146,13 +143,14 @@ Drop exports here/ ──▶ ingest (detect by header, validate, merge) ──�
 - `exports.py`: the known export formats, recognized by their header row.
 - `ingest.py`: loads the drop folder into a copy of the database, then swaps it in, so a bad file never breaks the live data.
 - `features.py`: one row of signals per donor (lapsed, open promise, failed card, tour asked for and not given, and more).
-- `rules.py` and `rank.py`: the rules file and the scoring.
+- `model.py`: reads and checks `model_config.json`.
+- `ranking.py`: Sarai's 4 steps. On the sample data its output matches her `donor_actions.csv` cell for cell.
 - `service.py` and `server.py`: allow-listed payloads and the MCP tools.
 - `ui/call_list.html` and `widget.py`: the dashboard. `ui/ext-apps.js` is the official MCP Apps runtime (`@modelcontextprotocol/ext-apps` 2.0.4, MIT), inlined because the widget sandbox blocks CDN scripts.
 
 ## Real vs. sample
 
-All data is the invented sample data from the Impact Lab. "As of" is the newest gift date in the data (Dec 8, 2026). Starter rules and weights are a first guess, to be tuned with development staff.
+All data is the invented sample data from the Impact Lab. "As of" is the newest gift date in the data (Dec 8, 2026). The chances 0.69 / 0.35 / 0.15 come from the invented gift history, so they are not the food bank's real numbers. The ZIP figures are real public data.
 
 ## Development
 

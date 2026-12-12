@@ -12,7 +12,7 @@ RUN uv sync --locked --no-dev
 
 ENV PATH="/app/.venv/bin:$PATH" \
     DONOR_COMPASS_HOME=/data \
-    DONOR_COMPASS_RULES=/app/config/ranking.toml \
+    DONOR_COMPASS_MODEL=/app/config/model_config.json \
     DONOR_COMPASS_HOST=0.0.0.0 \
     DONOR_COMPASS_PORT=8766
 VOLUME /data

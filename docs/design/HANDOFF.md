@@ -2,7 +2,7 @@
 
 ## Goal
 
-Redesign the call-list widget so the food bank's CEO and development staff can see, in under a minute, who to contact this week, why, and who owns each call. The widget appears inside a Claude Desktop chat when someone asks "show me the call list".
+Redesign the call-list widget so the food bank's CEO can see, in under a minute, which major donors to ask, which to thank, how (call, note or email), and who does each one. The widget appears inside a Claude Desktop chat when someone asks "show me the call list".
 
 The current widget works end to end. This brief is about how it looks and reads, not about the data behind it.
 
@@ -11,9 +11,9 @@ The current widget works end to end. This brief is about how it looks and reads,
 | File | What it is |
 |---|---|
 | `current-call-list.html` | The page we ship today, exactly as the server serves it, minus the 540 KB runtime it inlines at `/*__EXT_APPS_BUNDLE__*/` |
-| `preview.html` | The same page with sample data built in. Open it in any browser. Add `?theme=dark` for dark mode. Clicking a donor opens the detail panel, which always shows C106401's history as a stand-in |
-| `current-list.jpg`, `current-detail.jpg` | Screenshots of the list and of an opened donor |
-| `sample-call-list.json` | The full payload the list receives: 25 donors from the sample data |
+| `preview.html` | The same page with sample data built in. Open it in any browser. Add `?theme=dark` for dark mode. Clicking a donor opens the detail panel, which always shows C106492's history as a stand-in |
+| `current-list.jpg`, `current-detail.jpg` | Screenshots of the **previous** version (reasons and scores). Open `preview.html` for the current one |
+| `sample-call-list.json` | The payload the list receives: the top 25 of each list from the sample data |
 | `sample-donor.json` | The payload one donor's detail receives |
 
 All data here is invented sample data from the hackathon repo.
@@ -50,69 +50,72 @@ The widget is an MCP App: one HTML page that Claude Desktop shows in a sandboxed
 
 ## The data
 
+The ranking is Sarai's model, with every number in `config/model_config.json`:
+
+1. **Pool:** major donors only, meaning $2,500+ given since 2024 or a single gift of $1,000+. That's 100 of 906 sample donors.
+2. **Lists:** donors who already gave this fiscal year go on the **thank-you list** (47). Everyone else goes on the **ask list** (53). Do-not-solicit donors are never asked.
+3. **Ask order:** chance of giving again × giving since 2024. The chance comes from the giving pattern: "Loyal, missing this year" 0.69, "Gave last year only" 0.35, "Lapsed a year" 0.15 (a win-back message).
+4. **Channel:**
+   - Ask list: ranks 1–10 get a CALL from the CEO, ranks 11–25 a NOTE signed by the CEO, the rest an EMAIL from staff in the CEO's name.
+   - Thank-you list: by gift size. $5,000+ this year or $10,000+ lifetime gets a CALL, $1,000+ a NOTE, the rest an EMAIL.
+   - No phone or no email on file means a NOTE instead.
+
+On the sample data: ask list 7 calls, 27 notes, 19 emails. Thank-you list 4 calls, 16 notes, 27 emails.
+
 ### Call list (`sample-call-list.json`)
 
-- `status.donors`: donors in the database (906). `status.data_as_of`: date of the newest gift in the export (2026-12-08).
+- `status.donors` (906) and `status.data_as_of` (2026-12-08).
 - `report`: name of the CSV copy saved for staff. It probably doesn't belong on screen.
-- `by_action`: count per suggested action, e.g. `[{label: "call", count: 25}]`.
-- `by_reason`: count per reason, e.g. `[{label: "lapsed_holiday_giver", count: 20}, ...]`.
-- `donors[]`, already sorted, up to the requested limit (25 by default):
-  - `rank`, `constituent_id`, `score` (25 to 125, higher means more reasons fired)
-  - `action`: `call`, `visit`, `card` or `email`
-  - `reasons`: plain sentences, most important first
-  - `reason_ids`: the matching rule IDs, used for filtering
-  - `facts`: `constituent_type` (Individual, Household, Business, Foundation), `zip`, `assigned_to` (Donor Relations, Development Director or `unassigned`), `last_gift_date`, `last_gift_amount`, `lifetime_giving` (since 2024 only), `gift_count`, `monthly_status`, `days_since_contact`
+- `summary.ask` and `summary.thank`: `{total, CALL, NOTE, EMAIL}` counts over the whole list.
+- `ask[]` and `thank[]`: ranked entries, up to the requested limit (25 per list by default):
+  - `rank`, `constituent_id`
+  - `channel`: CALL, NOTE or EMAIL
+  - `who`: "CEO", "CEO (signed)" or "Development staff (sent in CEO's name)"
+  - `message_type`: ASK, WIN_BACK or THANK_YOU
+  - `group`: a plain label, e.g. "Loyal, missing this year" or "Already gave this year"
+  - `reason`: one sentence, e.g. "Loyal, missing this year; $27,610 since 2024; largest gift $16,770; last gave $16,770 on 2026-06-23"
+  - `channel_note`: why this channel, e.g. "rank 1 (top 10); no phone on file, so a note instead of a call"
+  - `chance`, `priority`, `calculation`: the ask list's score, e.g. "0.69 x $27,610 = $19,051". These are `null` on the thank-you list.
+  - `facts`: `constituent_type`, `owner` (Donor Relations, Development Director or `unassigned`), `zip`, `zip_town`, `lifetime_giving_since_2024`, `largest_gift`, `last_gift_date`, `last_gift_amount`, `gift_count`, `days_since_contact`, `has_phone`, `has_email`, `local_need_line`
 
 ### One donor (`sample-donor.json`)
 
-- `facts`: the list facts plus `has_email`, `has_phone`, `first_gift_date`, `largest_gift`, `gave_fy25` / `gave_fy26` / `gave_fy27`, `monthly_amount`, `giving_society`, `volunteer_hours`, `events_count`, `promise_open`, `tour_requested_unmet`, and the ZIP context fields `zip_median_income`, `zip_pct_bachelors`, `zip_median_home_value`.
-- The ZIP fields are area-level Census data for the donor's ZIP code, never about the person. They're `null` today, because Jorge's ZIP data isn't loaded yet. Design for both states.
-- `recent_gifts[]`: `gift_date`, `amount`, `appeal`, `fund`, `payment_method`, newest first, up to 10.
-- `recent_contacts[]`: `date`, `staff_role`, `contact_type`, `outcome`, newest first, up to 10.
+- `facts`: giving history (FY25/26/27 flags, monthly status, events, volunteer hours), plus ZIP context from Jorge: `zip_town`, `zip_in_service_area`, `zip_food_insecurity_pct`, `zip_capacity_index`, `zip_need_index`, `local_need_line`.
+- `local_need_line` is a ready-made talking point, e.g. "About 29% of adults in Conroe (77301) report food insecurity." It describes the ZIP code, never the donor, and the design must make that clear.
+- `recent_gifts[]` (`gift_date`, `amount`, `appeal`, `fund`, `payment_method`) and `recent_contacts[]` (`date`, `staff_role`, `contact_type`, `outcome`), newest first, up to 10 each.
 - An unknown ID returns `{error: "no donor with ID X"}`.
-
-### Reasons and actions
-
-Sarai owns these rules in `config/ranking.toml` and will keep changing them, so the design must handle any reason ID and any of the four actions.
-
-| Reason ID | Label shown today | Points | Action |
-|---|---|---|---|
-| `open_promise` | Promised, no gift yet | 50 | call |
-| `card_failed` | Monthly card failed | 40 | call |
-| `tour_not_given` | Asked for a tour | 30 | call |
-| `lapsed_holiday_giver` | Lapsed holiday giver | 25 | call |
-| `major_lapsed` | Major donor, lapsed | 20 | visit |
-| `new_this_season` | New this season | 15 | card |
-| `volunteer_who_gives` | Volunteer who gives | 10 | card |
 
 ### States to design
 
-- The normal list, 25 rows.
-- A filter that leaves no rows.
+- Both lists full. The inline view shows the top 25 of 53 and of 47.
+- A channel filter that leaves no rows.
 - No data loaded yet: `{error: "No donor data is loaded yet. ..."}`.
-- Broken ranking rules: `{error: "ranking rules have problems", problems: ["r.when[1]: unknown column ...", ...]}`. Sarai is the one who sees this.
+- Broken settings: `{error: "ranking settings have problems", problems: ["patterns.yes,yes.chance: must be between 0 and 1", ...]}`. Sarai is the one who sees this.
 - A donor's detail while loading, loaded, and failed.
-- A donor with no gifts or no contacts logged.
+- A donor with no ZIP context, no gifts or no contacts.
 
-## What's weak in the current design
+## What the current version does, and where it's weak
 
-- **The action chip says "call" on all 25 rows.** It carries no information with today's rules.
-- **The score means nothing to staff.** "Score 125" plus a grey bar is internal ranking detail.
-- **Only the first reason is shown.** The rest hide behind "+3 more reasons".
-- **Ownership is buried.** `assigned_to` only appears in the detail panel. Seven of the 25 donors are unassigned, and that's the CEO's first question.
-- **No sense of urgency.** Nothing points out the year-end promises or that about three weeks are left.
-- **Rows look alike.** With IDs instead of names, every row needs something else to make it recognizable: type, amount, last contact.
-- **The header line is dense.** "Saved to Reports/call-list-2026-12-08.csv" is noise for this audience.
-- **The detail panel is a wall of facts.** The gift chart is small, and the eight fact tiles all carry the same weight.
-- **Dark mode hasn't been reviewed inside Claude.** It has only been checked in a browser.
+`preview.html` shows it:
+- **Two boxes** act as tabs, Ask and Thank you, each with its CALL / NOTE / EMAIL counts as filter chips.
+- **Rows** show rank, ID, a channel chip, the group, giving since 2024, the last gift, the owner, and who does it.
+- **A clicked row** shows why, how, the priority sum, the ZIP talking point, a few facts, the gift chart and the contact log.
+
+Where it's weak:
+- **The CEO's own work isn't pulled out.** Calls and signed notes are the CEO's job, and emails go to staff. Nothing says "your 11 calls this week".
+- **Missing phone numbers look like a channel choice.** The top 3 asks are notes only because no phone is on file. They should read as "find the number first".
+- **Ask and thank are equal tabs.** They're different jobs with different tones.
+- **The priority sum reads like jargon.** "0.69 x $27,610 = $19,051" needs plain words, or should be hidden.
+- **The talking point is buried** in the detail, though it's the most human line we have.
+- **Dark mode and mobile width** haven't been reviewed inside Claude.
 
 ## Open questions for the design
 
-1. Should the main grouping be by reason (urgent promises first), by owner (whose calls), or a flat ranked list with strong signals?
-2. Should the score be dropped completely in favor of reasons and urgency?
-3. Should there be an "Ask Claude" button per donor, for things like drafting a call script or a thank-you note, using `sendMessage`?
-4. Should the inline card show only the top 5 to 10, with a fullscreen button for the rest?
-5. Where should the ZIP context go, and how should it read so nobody takes it as a fact about the person?
+1. Should the first screen be "the CEO's calls and notes this week" across both lists, with staff emails tucked away?
+2. How should a CALL that fell back to a NOTE because no phone is on file be shown?
+3. Should there be an "Ask Claude" button per donor, for a call script, a note draft or a thank-you email, using `sendMessage` and the reason plus the talking point?
+4. Should the priority sum be shown at all, and in what words?
+5. Inline top 10 with fullscreen for the rest, or the full 25?
 
 ## What to hand back
 

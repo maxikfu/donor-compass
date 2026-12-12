@@ -35,15 +35,10 @@ def test_rank(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     assert '"constituent_id": "C1"' in capsys.readouterr().out
 
 
-def test_rank_with_broken_rules(tmp_path: Path) -> None:
-    rules = tmp_path / "ranking.toml"
-    rules.write_text("limit = 0")
-    assert cli.main(["rank"], loaded_workspace(tmp_path / "home", rules)) == 1
-
-
-def test_columns(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
-    assert cli.main(["columns"], loaded_workspace(tmp_path)) == 0
-    assert "promise_open" in capsys.readouterr().out
+def test_rank_with_broken_model(tmp_path: Path) -> None:
+    model = tmp_path / "model_config.json"
+    model.write_text("{")
+    assert cli.main(["rank"], loaded_workspace(tmp_path / "home", model)) == 1
 
 
 class FakeServer:
@@ -82,10 +77,12 @@ def test_usage(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
 
 
 def test_environment() -> None:
-    assert from_environment({}) == Workspace(Path("var"), Path("config/ranking.toml"))
+    assert from_environment({}) == Workspace(
+        Path("var"), Path("config/model_config.json")
+    )
     assert from_environment(
-        {"DONOR_COMPASS_HOME": "/h", "DONOR_COMPASS_RULES": "/r.toml"}
-    ) == Workspace(Path("/h"), Path("/r.toml"))
+        {"DONOR_COMPASS_HOME": "/h", "DONOR_COMPASS_MODEL": "/m.json"}
+    ) == Workspace(Path("/h"), Path("/m.json"))
     assert isinstance(current(), Workspace)
 
 

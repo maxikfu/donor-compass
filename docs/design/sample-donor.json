@@ -3,86 +3,50 @@
     "donors": 906,
     "data_as_of": "2026-12-08"
   },
-  "constituent_id": "C106401",
+  "constituent_id": "C106492",
   "facts": {
     "constituent_type": "Individual",
-    "zip": "77380",
-    "assigned_to": "Donor Relations",
-    "last_gift_date": "2025-11-27",
-    "last_gift_amount": 755.0,
-    "lifetime_giving": 3340.0,
-    "gift_count": 4,
-    "monthly_status": "none",
-    "days_since_contact": 19,
-    "has_email": true,
-    "has_phone": true,
-    "first_gift_date": "2024-01-28",
-    "largest_gift": 1030.0,
-    "gave_fy25": true,
+    "zip": "77356",
+    "assigned_to": "Development Director",
+    "first_gift_date": "2026-05-05",
+    "last_gift_date": "2026-05-05",
+    "last_gift_amount": 36410.0,
+    "lifetime_giving": 36410.0,
+    "largest_gift": 36410.0,
+    "gift_count": 1,
+    "gave_fy25": false,
     "gave_fy26": true,
     "gave_fy27": false,
+    "monthly_status": "none",
     "monthly_amount": null,
-    "giving_society": "none",
+    "giving_society": "Tier 3",
     "volunteer_hours": 0.0,
-    "events_count": 2,
-    "promise_open": true,
+    "events_count": 0,
+    "days_since_contact": 207,
+    "has_email": false,
+    "has_phone": true,
+    "promise_open": false,
     "tour_requested_unmet": false,
-    "zip_median_income": null,
-    "zip_pct_bachelors": null,
-    "zip_median_home_value": null
+    "zip_town": "Montgomery",
+    "zip_in_service_area": true,
+    "zip_food_insecurity_pct": 10.1,
+    "zip_capacity_index": 0.679,
+    "zip_need_index": 0.259,
+    "local_need_line": "About 10% of adults in Montgomery (77356) report food insecurity."
   },
   "recent_gifts": [
     {
-      "gift_date": "2025-11-27",
-      "amount": 755.0,
-      "appeal": "Holiday mail appeal",
+      "gift_date": "2026-05-05",
+      "amount": 36410.0,
+      "appeal": "Unsolicited / general",
       "fund": "General operating",
-      "payment_method": "Check"
-    },
-    {
-      "gift_date": "2025-02-16",
-      "amount": 525.0,
-      "appeal": "Gala",
-      "fund": "General operating",
-      "payment_method": "Check"
-    },
-    {
-      "gift_date": "2024-11-24",
-      "amount": 1030.0,
-      "appeal": "Holiday mail appeal",
-      "fund": "General operating",
-      "payment_method": "Online card"
-    },
-    {
-      "gift_date": "2024-01-28",
-      "amount": 1030.0,
-      "appeal": "Gala",
-      "fund": "General operating",
-      "payment_method": "Check"
+      "payment_method": "DAF grant"
     }
   ],
   "recent_contacts": [
     {
-      "date": "2026-11-19",
-      "staff_role": "Development Director",
-      "contact_type": "Phone call",
-      "outcome": "Will give at year end"
-    },
-    {
-      "date": "2026-08-30",
-      "staff_role": "Development Director",
-      "contact_type": "Meeting",
-      "outcome": "Left voicemail"
-    },
-    {
-      "date": "2025-12-22",
-      "staff_role": "Development Director",
-      "contact_type": "Phone call",
-      "outcome": "Will give at year end"
-    },
-    {
-      "date": "2025-11-30",
-      "staff_role": "Donor Relations",
+      "date": "2026-05-15",
+      "staff_role": "Development Coordinator",
       "contact_type": "Thank-you card",
       "outcome": "Sent"
     }

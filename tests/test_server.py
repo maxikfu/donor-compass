@@ -38,8 +38,8 @@ def test_exposes_three_read_only_tools_and_the_widget(tmp_path: Path) -> None:
 def test_tools(tmp_path: Path) -> None:
     tools = server.Tools(ready(tmp_path))
     dashboard = parse(tools.show_call_list(1))
-    assert len(as_list(dashboard["donors"])) == 1
-    assert len(as_list(parse(tools.list_donors_to_contact(1))["donors"])) == 1
+    assert len(as_list(dashboard["ask"])) == 1
+    assert len(as_list(parse(tools.list_donors_to_contact(1))["thank"])) == 1
     assert parse(tools.get_donor("C2"))["constituent_id"] == "C2"
 
 

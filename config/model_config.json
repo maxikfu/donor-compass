@@ -1,0 +1,55 @@
+{
+  "model": "CEO donor ranking, simple version",
+  "as_of": "2026-12-12",
+  "current_fiscal_year": "FY27 (Jul 1, 2026 to Jun 30, 2027)",
+
+  "pool": {
+    "description": "Major relationships only. A donor is in the CEO pool if either is true.",
+    "min_lifetime_giving": 2500,
+    "min_largest_gift": 1000
+  },
+
+  "patterns": {
+    "description": "Key = gave_fy25 + gave_fy26 (yes/no). Applies only to donors with gave_fy27_so_far = no. chance = share of donors with the same pattern on Dec 12, 2025 who gave by Jun 30, 2026 (see code/backtest_simple.py).",
+    "yes,yes": {"group": "Loyal, missing this year", "chance": 0.69, "message_type": "ASK"},
+    "no,yes":  {"group": "Gave last year only",      "chance": 0.35, "message_type": "ASK"},
+    "yes,no":  {"group": "Lapsed a year",            "chance": 0.15, "message_type": "WIN_BACK"}
+  },
+
+  "priority_formula": "priority = chance x lifetime_giving_since_2024",
+
+  "ask_channel_by_rank": {
+    "description": "Ask list: channel depends on rank (rank 1 = highest priority).",
+    "CALL_up_to_rank": 10,
+    "NOTE_up_to_rank": 25,
+    "otherwise": "EMAIL"
+  },
+
+  "thank_channel_by_gift": {
+    "description": "Thank-you list: channel depends on this year's gift (last_gift_amount; every donor on this list gave this fiscal year) or lifetime giving.",
+    "CALL_if_gift_at_least": 5000,
+    "CALL_if_lifetime_at_least": 10000,
+    "NOTE_if_gift_at_least": 1000,
+    "otherwise": "EMAIL"
+  },
+
+  "fallbacks": {
+    "description": "If the chosen channel isn't possible, use a NOTE (mailed) instead.",
+    "CALL_needs": "has_phone = yes",
+    "EMAIL_needs": "has_email = yes"
+  },
+
+  "who": {
+    "CALL": "CEO",
+    "NOTE": "CEO (signed)",
+    "EMAIL": "Development staff (sent in CEO's name)"
+  },
+
+  "rules": [
+    "Donors with gave_fy27_so_far = yes go to the thank-you list, not the ask list.",
+    "Donors with do_not_solicit = yes are never on the ask list. They can be on the thank-you list.",
+    "Donors whose pattern is no,no (only gave before Jul 2024) are left out.",
+    "display_name is never read. Output is by constituent_id only.",
+    "Nothing is sent or written to Raiser's Edge. A person approves every call, note and email."
+  ]
+}

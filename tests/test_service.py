@@ -16,43 +16,57 @@ def test_stage_copies_only_recognized_exports(tmp_path: Path) -> None:
     )
 
 
-def test_ranked_payload_ranks_and_writes_the_call_list(tmp_path: Path) -> None:
+def test_call_list_has_both_lists_and_writes_the_report(tmp_path: Path) -> None:
     current = ready_workspace(tmp_path)
-    payload = service.ranked_payload(current, 1)
-    donors = payload["donors"]
-    assert isinstance(donors, list)
-    assert len(donors) == 1
-    top = as_dict(as_list(parse(service.to_json(payload))["donors"])[0])
-    assert top["constituent_id"] == "C1"
-    assert str(as_list(top["reasons"])[0]).startswith("Said they'd give at year end")
+    payload = parse(service.to_json(service.call_list_payload(current)))
+    (ask,) = as_list(payload["ask"])
+    (thank,) = as_list(payload["thank"])
+    assert as_dict(ask)["constituent_id"] == "C1"
+    assert as_dict(ask)["channel"] == "CALL"
+    assert as_dict(ask)["calculation"] == "0.69 x $3,000 = $2,070"
+    assert str(as_dict(as_dict(ask)["facts"])["local_need_line"]).startswith(
+        "About 29%"
+    )
+    assert as_dict(thank)["constituent_id"] == "C2"
+    assert as_dict(thank)["channel"] == "EMAIL"
+    assert as_dict(payload["summary"]) == {
+        "ask": {"total": 1, "CALL": 1, "NOTE": 0, "EMAIL": 0},
+        "thank": {"total": 1, "CALL": 0, "NOTE": 0, "EMAIL": 1},
+    }
     report = current.reports / str(payload["report"])
     with report.open(newline="") as handle:
         rows = list(csv.reader(handle))
-    assert rows[0] == [
-        "rank",
-        "constituent_id",
-        "action",
-        "score",
-        "reasons",
-        "outcome",
+    assert tuple(rows[0]) == service.REPORT_COLUMNS
+    assert [row[:4] for row in rows[1:]] == [
+        ["ASK", "1", "C1", "CALL"],
+        ["THANK", "1", "C2", "EMAIL"],
     ]
-    assert [row[1] for row in rows[1:]] == ["C1", "C2"]
-    assert len(as_list(service.ranked_payload(current)["donors"])) == 2
+    assert rows[1][16:22] == ["yes", "yes", "no", "yes", "yes", "no"]
+    assert rows[2][9] == ""
 
 
-def test_ranked_payload_reports_rule_problems(tmp_path: Path) -> None:
-    rules = tmp_path / "ranking.toml"
-    rules.write_text("limit = 0")
-    current = ready_workspace(tmp_path / "home", rules)
-    payload = service.ranked_payload(current)
-    assert payload["error"] == "ranking rules have problems"
-    assert "limit: must be a whole number above 0" in as_list(payload["problems"])
+def test_call_list_limit_applies_per_list(tmp_path: Path) -> None:
+    payload = service.call_list_payload(ready_workspace(tmp_path), 1)
+    assert len(as_list(payload["ask"])) == 1
+    assert len(as_list(payload["thank"])) == 1
+
+
+def test_call_list_reports_model_problems(tmp_path: Path) -> None:
+    model = tmp_path / "model_config.json"
+    model.write_text("[]")
+    payload = service.call_list_payload(ready_workspace(tmp_path / "home", model))
+    assert payload == {
+        "error": "ranking settings have problems",
+        "problems": ["model_config.json must be a JSON object"],
+    }
 
 
 def test_donor_payload(tmp_path: Path) -> None:
     current = ready_workspace(tmp_path)
     payload = parse(service.to_json(service.donor_payload(current, "C1")))
-    assert as_dict(payload["facts"])["zip_median_income"] == 120000
+    facts = as_dict(payload["facts"])
+    assert facts["zip_town"] == "Conroe"
+    assert facts["zip_in_service_area"] is True
     gift = as_dict(as_list(payload["recent_gifts"])[0])
     assert gift["appeal"] == "Holiday mail appeal"
     contact = as_dict(as_list(payload["recent_contacts"])[0])
@@ -61,30 +75,22 @@ def test_donor_payload(tmp_path: Path) -> None:
     assert missing["error"] == "no donor with ID C404"
 
 
-def test_dashboard_payload_summarizes_the_list(tmp_path: Path) -> None:
-    payload = service.dashboard_payload(ready_workspace(tmp_path), 5)
-    assert payload["by_action"] == [{"label": "call", "count": 2}]
-    reasons = as_list(payload["by_reason"])
-    assert as_dict(reasons[0]) == {"label": "open_promise", "count": 1}
-    status = as_dict(payload["status"])
-    assert status == {"donors": 4, "data_as_of": date(2026, 12, 8)}
+def test_status(tmp_path: Path) -> None:
+    payload = service.call_list_payload(ready_workspace(tmp_path))
+    assert payload["status"] == {"donors": 4, "data_as_of": date(2026, 12, 8)}
 
 
 def test_no_data_yet(tmp_path: Path) -> None:
     current = workspace(tmp_path)
     for payload in (
-        service.ranked_payload(current),
-        service.dashboard_payload(current, 5),
+        service.call_list_payload(current),
         service.donor_payload(current, "C1"),
     ):
         assert payload == {"error": service.NO_DATA}
 
 
-def test_dashboard_reports_rule_problems(tmp_path: Path) -> None:
-    rules = tmp_path / "ranking.toml"
-    rules.write_text("limit = 0")
-    payload = service.dashboard_payload(ready_workspace(tmp_path / "home", rules), 5)
-    assert payload["error"] == "ranking rules have problems"
+def test_report_flags_left_blank_when_unknown() -> None:
+    assert [service.yes_no(v) for v in (True, False, None)] == ["yes", "no", ""]
 
 
 def test_encode() -> None:

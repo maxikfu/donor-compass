@@ -6,7 +6,7 @@ from pathlib import Path
 @dataclass(frozen=True)
 class Workspace:
     root: Path
-    rules: Path
+    model: Path
 
     @property
     def inbox(self) -> Path:
@@ -41,8 +41,8 @@ class Workspace:
 
 def from_environment(environment: dict[str, str]) -> Workspace:
     root = Path(environment.get("DONOR_COMPASS_HOME", "var"))
-    rules = Path(environment.get("DONOR_COMPASS_RULES", "config/ranking.toml"))
-    return Workspace(root, rules)
+    model = Path(environment.get("DONOR_COMPASS_MODEL", "config/model_config.json"))
+    return Workspace(root, model)
 
 
 def current() -> Workspace:

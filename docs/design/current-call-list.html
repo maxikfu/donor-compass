@@ -21,14 +21,19 @@
   .wrap { padding: 16px; }
   h1 { font-size: 18px; font-weight: 600; margin: 0 0 2px; }
   .sub { color: var(--muted); font-size: 12px; }
-  .summary { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; margin: 14px 0; }
+  .summary { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
   .box { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
   .box h2 { font-size: 12px; font-weight: 600; color: var(--muted); margin: 0 0 8px; text-transform: none; }
   .chips { display: flex; gap: 8px; flex-wrap: wrap; }
   .chip { border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 600; white-space: nowrap; }
   .chip.call { background: var(--call-bg); color: var(--call); }
-  .chip.card { background: var(--card-bg); color: var(--card); }
-  .chip.visit { background: var(--visit-bg); color: var(--visit); }
+  .chip.note { background: var(--card-bg); color: var(--card); }
+  .chip.pick { cursor: pointer; border: 1px solid transparent; }
+  .chip.pick.on { border-color: currentColor; }
+  .box.tab { cursor: pointer; }
+  .box.tab.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .box .big { font-size: 22px; font-weight: 600; margin: 0 0 6px; }
+  .talk { border-left: 3px solid var(--accent); padding: 6px 10px; margin: 8px 0; background: var(--bg); border-radius: 0 6px 6px 0; }
   .chip.email { background: var(--panel); color: var(--muted); border: 1px solid var(--line); }
   .bars { display: grid; gap: 4px; }
   .barrow { display: grid; grid-template-columns: 150px 1fr 28px; gap: 8px; align-items: center; cursor: pointer; border-radius: 6px; padding: 1px 4px; }
@@ -40,7 +45,7 @@
   .filter { font-size: 12px; color: var(--muted); margin: 0 0 6px; min-height: 18px; }
   .filter button { font: inherit; color: var(--accent); background: none; border: 0; cursor: pointer; padding: 0; }
   .list { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
-  .row { display: grid; grid-template-columns: 34px 92px 64px 1fr 110px; gap: 10px; align-items: center; padding: 9px 12px; border-top: 1px solid var(--line); cursor: pointer; }
+  .row { display: grid; grid-template-columns: 34px 92px 64px 1fr 120px; gap: 10px; align-items: center; padding: 9px 12px; border-top: 1px solid var(--line); cursor: pointer; }
   .row:first-child { border-top: 0; }
   .row:hover { background: var(--panel); }
   .rank { font-weight: 600; color: var(--muted); text-align: right; }
@@ -48,10 +53,7 @@
   .why { overflow: hidden; }
   .why .first { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .why .more { font-size: 12px; color: var(--muted); }
-  .score { display: grid; gap: 3px; }
-  .score .track { height: 6px; }
-  .score .fill { background: var(--bar); }
-  .score .n { font-size: 11px; color: var(--muted); text-align: right; }
+  .who { font-size: 12px; color: var(--muted); text-align: right; }
   .detail { grid-column: 1 / -1; background: var(--panel); border-radius: 8px; padding: 12px; margin-top: 6px; cursor: default; }
   .detail h3 { font-size: 12px; margin: 10px 0 6px; color: var(--muted); font-weight: 600; }
   .detail h3:first-child { margin-top: 0; }
@@ -68,7 +70,7 @@
   @media (max-width: 560px) {
     .summary { grid-template-columns: 1fr; }
     .row { grid-template-columns: 26px 80px 1fr; }
-    .row .score, .row .chipcell { display: none; }
+    .row .who { display: none; }
   }
 </style>
 </head>
@@ -78,20 +80,13 @@
 /*__EXT_APPS_BUNDLE__*/
 const { App } = globalThis.ExtApps;
 
-const LABELS = {
-  open_promise: "Promised, no gift yet",
-  card_failed: "Monthly card failed",
-  tour_not_given: "Asked for a tour",
-  lapsed_holiday_giver: "Lapsed holiday giver",
-  major_lapsed: "Major donor, lapsed",
-  new_this_season: "New this season",
-  volunteer_who_gives: "Volunteer who gives",
-};
-const label = (id) => LABELS[id] || id.replaceAll("_", " ");
+const LISTS = { ask: "Ask", thank: "Thank you" };
+const CHANNELS = ["CALL", "NOTE", "EMAIL"];
 const money = (v) => v == null ? "—" : "$" + Math.round(v).toLocaleString();
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const root = document.getElementById("root");
 let data = null;
+let tab = "ask";
 let filter = null;
 let open = null;
 const details = new Map();
@@ -112,18 +107,13 @@ function show(error) {
   root.innerHTML = `<div class="error"><b>Couldn't show the call list.</b><div>${esc(error?.message || error)}</div></div>`;
 }
 
-function chips(items) {
-  return items.map((a) => `<span class="chip ${esc(a.label)}">${a.count} ${esc(a.label)}</span>`).join("");
-}
-
-function bars(items) {
-  const max = Math.max(1, ...items.map((r) => r.count));
-  return items.map((r) => `
-    <div class="barrow ${filter === r.label ? "on" : ""}" data-reason="${esc(r.label)}" title="Show only: ${esc(label(r.label))}">
-      <span>${esc(label(r.label))}</span>
-      <div class="track"><div class="fill" style="width:${(r.count / max) * 100}%"></div></div>
-      <div class="count">${r.count}</div>
-    </div>`).join("");
+function summaryBox(key) {
+  const s = data.summary[key];
+  return `<div class="box tab ${tab === key ? "on" : ""}" data-tab="${key}">
+    <h2>${LISTS[key]} list</h2>
+    <div class="big">${s.total} donors</div>
+    <div class="chips">${CHANNELS.map((c) => `<span class="chip pick ${c.toLowerCase()} ${tab === key && filter === c ? "on" : ""}" data-channel="${c}" data-list="${key}">${s[c]} ${c}</span>`).join("")}</div>
+  </div>`;
 }
 
 function giftChart(gifts) {
@@ -144,30 +134,28 @@ function giftChart(gifts) {
 }
 
 function detailHtml(entry, d) {
-  if (!d) return `<div class="detail sub">Loading history…</div>`;
-  if (d.error) return `<div class="detail error">${esc(d.error)}</div>`;
-  const f = d.facts;
+  const f = entry.facts;
   const fact = (name, value) => `<div class="fact"><b>${name}</b>${value}</div>`;
+  const history = !d ? `<div class="sub">Loading history…</div>`
+    : d.error ? `<div class="error">${esc(d.error)}</div>`
+    : `<h3>Recent gifts</h3>${giftChart(d.recent_gifts)}
+       <h3>Recent staff contacts</h3>
+       ${d.recent_contacts.length ? `<ul class="timeline">${d.recent_contacts.map((c) => `
+         <li><time>${esc(c.date)}</time><span>${esc(c.contact_type)} by ${esc(c.staff_role)}: <b>${esc(c.outcome)}</b></span></li>`).join("")}</ul>`
+         : `<div class="sub">No contacts logged.</div>`}`;
   return `<div class="detail">
-    <h3>Why now</h3>
-    <ul class="reasons">${entry.reasons.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
-    <h3>Giving</h3>
+    <h3>Why</h3><div>${esc(entry.reason)}</div>
+    <h3>How</h3><div>${esc(entry.channel)} by ${esc(entry.who)}: ${esc(entry.channel_note)}</div>
+    ${entry.calculation ? `<h3>Priority</h3><div>${esc(entry.calculation)} (chance they give again × giving since 2024)</div>` : ""}
+    ${f.local_need_line ? `<div class="talk"><b>Talking point</b><br>${esc(f.local_need_line)} <span class="sub">(area data for the ZIP code, not about the donor)</span></div>` : ""}
     <div class="facts">
       ${fact("Type", esc(f.constituent_type))}
-      ${fact("Lifetime since 2024", money(f.lifetime_giving))}
+      ${fact("Owner", esc(f.owner))}
       ${fact("Largest gift", money(f.largest_gift))}
-      ${fact("Gifts", esc(f.gift_count))}
-      ${fact("Gave FY25 / FY26 / FY27", [f.gave_fy25, f.gave_fy26, f.gave_fy27].map((v) => v ? "yes" : "no").join(" / "))}
-      ${fact("Monthly", esc(f.monthly_status))}
-      ${fact("Owner", esc(f.assigned_to))}
+      ${fact("Days since contact", esc(f.days_since_contact ?? "—"))}
       ${fact("Reachable by", [f.has_phone && "phone", f.has_email && "email"].filter(Boolean).join(", ") || "mail only")}
     </div>
-    <h3>Recent gifts</h3>
-    ${giftChart(d.recent_gifts)}
-    <h3>Recent staff contacts</h3>
-    ${d.recent_contacts.length ? `<ul class="timeline">${d.recent_contacts.map((c) => `
-      <li><time>${esc(c.date)}</time><span>${esc(c.contact_type)} by ${esc(c.staff_role)}: <b>${esc(c.outcome)}</b></span></li>`).join("")}</ul>`
-      : `<div class="sub">No contacts logged.</div>`}
+    ${history}
     <div class="foot">Look up ${esc(entry.constituent_id)} in Raiser's Edge for the name and contact details.</div>
   </div>`;
 }
@@ -178,36 +166,38 @@ function render() {
     root.innerHTML = `<div class="error"><b>${esc(data.error)}</b>${(data.problems || []).map((p) => `<div>${esc(p)}</div>`).join("")}</div>`;
     return;
   }
-  const donors = data.donors.filter((d) => !filter || d.reason_ids.includes(filter));
-  const top = Math.max(1, ...data.donors.map((d) => d.score));
+  const all = data[tab];
+  const donors = all.filter((d) => !filter || d.channel === filter);
   root.innerHTML = `
-    <h1>Who to contact this week</h1>
-    <div class="sub">Data as of ${esc(data.status.data_as_of)} · ${data.donors.length} of ${data.status.donors} donors flagged · Saved to Reports/${esc(data.report)}</div>
-    <div class="summary">
-      <div class="box"><h2>Suggested actions</h2><div class="chips">${chips(data.by_action)}</div></div>
-      <div class="box"><h2>Why they're on the list (click to filter)</h2><div class="bars">${bars(data.by_reason)}</div></div>
-    </div>
-    <div class="filter">${filter ? `Showing: ${esc(label(filter))} · <button data-clear>show all</button>` : ""}</div>
+    <h1>CEO outreach this week</h1>
+    <div class="sub">Major donors · data as of ${esc(data.status.data_as_of)}</div>
+    <div class="summary">${summaryBox("ask")}${summaryBox("thank")}</div>
+    <div class="filter">Showing the ${LISTS[tab].toLowerCase()} list${filter ? `, ${esc(filter)} only · <button data-clear>show all</button>` : ""}${all.length < data.summary[tab].total ? ` · top ${all.length} of ${data.summary[tab].total}` : ""}</div>
     <div class="list">${donors.map((d) => `
       <div class="row" data-id="${esc(d.constituent_id)}">
         <div class="rank">${d.rank}</div>
         <div class="id">${esc(d.constituent_id)}</div>
-        <div class="chipcell"><span class="chip ${esc(d.action)}">${esc(d.action)}</span></div>
-        <div class="why"><div class="first">${esc(d.reasons[0])}</div>
-          <div class="more">${esc(d.facts.constituent_type)} · last gift ${money(d.facts.last_gift_amount)} · ${money(d.facts.lifetime_giving)} since 2024${d.reasons.length > 1 ? ` · +${d.reasons.length - 1} more reason${d.reasons.length > 2 ? "s" : ""}` : ""}</div></div>
-        <div class="score"><div class="track"><div class="fill" style="width:${(d.score / top) * 100}%"></div></div><div class="n">score ${d.score}</div></div>
+        <div class="chipcell"><span class="chip ${esc(d.channel.toLowerCase())}">${esc(d.channel)}</span></div>
+        <div class="why"><div class="first">${esc(d.group)} · ${money(d.facts.lifetime_giving_since_2024)} since 2024</div>
+          <div class="more">Last gave ${money(d.facts.last_gift_amount)} on ${esc(d.facts.last_gift_date)} · ${esc(d.facts.owner)}</div></div>
+        <div class="who">${esc(d.who)}</div>
         ${open === d.constituent_id ? detailHtml(d, details.get(d.constituent_id)) : ""}
       </div>`).join("") || `<div class="empty">No donors match this filter.</div>`}
     </div>
-    <div class="foot">Donor IDs only. Click a donor for history. A person decides every contact.</div>`;
+    <div class="foot">Donor IDs only. Click a donor for details. A person decides every contact.</div>`;
 }
 
 root.addEventListener("click", async (event) => {
   const target = event.target;
   if (target.closest(".detail")) return;
   if (target.closest("[data-clear]")) { filter = null; render(); return; }
-  const bar = target.closest("[data-reason]");
-  if (bar) { filter = filter === bar.dataset.reason ? null : bar.dataset.reason; render(); return; }
+  const chip = target.closest("[data-channel]");
+  if (chip) {
+    const same = tab === chip.dataset.list && filter === chip.dataset.channel;
+    tab = chip.dataset.list; filter = same ? null : chip.dataset.channel; open = null; render(); return;
+  }
+  const box = target.closest("[data-tab]");
+  if (box) { tab = box.dataset.tab; filter = null; open = null; render(); return; }
   const row = target.closest("[data-id]");
   if (!row) return;
   const id = row.dataset.id;
@@ -225,7 +215,7 @@ root.addEventListener("click", async (event) => {
 });
 
 app.ontoolresult = (result) => {
-  try { data = parse(result); filter = null; open = null; render(); } catch (error) { show(error); }
+  try { data = parse(result); tab = "ask"; filter = null; open = null; render(); } catch (error) { show(error); }
 };
 app.onhostcontextchanged = (ctx) => theme(ctx);
 await app.connect();

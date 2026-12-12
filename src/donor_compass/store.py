@@ -73,9 +73,28 @@ SCHEMA = (
     """
     CREATE TABLE IF NOT EXISTS zip_context (
         zip VARCHAR PRIMARY KEY,
-        zip_median_income DOUBLE,
-        zip_pct_bachelors DOUBLE,
-        zip_median_home_value DOUBLE
+        town VARCHAR,
+        in_service_area BOOLEAN,
+        donor_count BIGINT,
+        population BIGINT,
+        median_household_income DOUBLE,
+        median_home_value DOUBLE,
+        pct_households_200k_plus DOUBLE,
+        poverty_pct DOUBLE,
+        irs_avg_agi DOUBLE,
+        irs_pct_returns_200k_plus DOUBLE,
+        irs_pct_returns_itemizing_charity DOUBLE,
+        irs_avg_charitable_deduction DOUBLE,
+        food_insecurity_pct DOUBLE,
+        snap_pct DOUBLE,
+        housing_insecurity_pct DOUBLE,
+        utility_shutoff_threat_pct DOUBLE,
+        lack_transportation_pct DOUBLE,
+        social_isolation_pct DOUBLE,
+        capacity_index DOUBLE,
+        need_index DOUBLE,
+        local_need_line VARCHAR,
+        sources VARCHAR
     )
     """,
     """
@@ -117,13 +136,3 @@ def fetch(
         {name: to_scalar(value) for name, value in zip(names, record, strict=True)}
         for record in records
     ]
-
-
-def column_types(connection: duckdb.DuckDBPyConnection, table: str) -> dict[str, str]:
-    rows = fetch(
-        connection,
-        "SELECT column_name, data_type FROM information_schema.columns "
-        "WHERE table_name = ? ORDER BY ordinal_position",
-        [table],
-    )
-    return {str(row["column_name"]): str(row["data_type"]) for row in rows}

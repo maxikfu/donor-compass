@@ -1,7 +1,6 @@
 import csv
 import json
 import shutil
-from collections import Counter
 from datetime import date
 from pathlib import Path
 
@@ -9,41 +8,90 @@ import duckdb
 
 from donor_compass import store
 from donor_compass.exports import UnknownExportError, detect
-from donor_compass.rank import Ranked, rank
-from donor_compass.rules import Kind, RulesError, RuleSet, kind_of, parse_rules
+from donor_compass.model import Channel, Model, ModelError, parse_model
+from donor_compass.ranking import Action, calculation, rank
 from donor_compass.store import Row
 from donor_compass.workspace import Workspace
 
-LIST_FIELDS = (
+ACTION_FIELDS = (
     "constituent_type",
+    "owner",
     "zip",
-    "assigned_to",
+    "zip_town",
+    "lifetime_giving_since_2024",
+    "largest_gift",
     "last_gift_date",
     "last_gift_amount",
-    "lifetime_giving",
     "gift_count",
-    "monthly_status",
     "days_since_contact",
+    "has_phone",
+    "has_email",
+    "local_need_line",
 )
 
 DETAIL_FIELDS = (
-    *LIST_FIELDS,
-    "has_email",
-    "has_phone",
+    "constituent_type",
+    "zip",
+    "assigned_to",
     "first_gift_date",
+    "last_gift_date",
+    "last_gift_amount",
+    "lifetime_giving",
     "largest_gift",
+    "gift_count",
     "gave_fy25",
     "gave_fy26",
     "gave_fy27",
+    "monthly_status",
     "monthly_amount",
     "giving_society",
     "volunteer_hours",
     "events_count",
+    "days_since_contact",
+    "has_email",
+    "has_phone",
     "promise_open",
     "tour_requested_unmet",
-    "zip_median_income",
-    "zip_pct_bachelors",
-    "zip_median_home_value",
+    "zip_town",
+    "zip_in_service_area",
+    "zip_food_insecurity_pct",
+    "zip_capacity_index",
+    "zip_need_index",
+    "local_need_line",
+)
+
+RANKING_ROWS = """
+SELECT constituents.*, donor_features.assigned_to AS owner,
+    donor_features.days_since_contact, donor_features.zip_town,
+    donor_features.local_need_line
+FROM constituents JOIN donor_features USING (constituent_id)
+ORDER BY constituents.constituent_id
+"""
+
+REPORT_COLUMNS = (
+    "list",
+    "rank",
+    "constituent_id",
+    "channel",
+    "who",
+    "message_type",
+    "group",
+    "reason",
+    "channel_note",
+    "chance",
+    "lifetime_giving_since_2024",
+    "priority",
+    "calculation",
+    "largest_gift",
+    "last_gift_date",
+    "last_gift_amount",
+    "gave_fy25",
+    "gave_fy26",
+    "gave_fy27_so_far",
+    "has_phone",
+    "has_email",
+    "do_not_solicit",
+    "outcome",
 )
 
 RECENT_GIFTS = """
@@ -81,15 +129,6 @@ def stage(workspace: Workspace, source: Path) -> list[str]:
     return [path.name for path in copied]
 
 
-def columns(connection: duckdb.DuckDBPyConnection) -> dict[str, Kind]:
-    types = store.column_types(connection, "donor_features")
-    return {name: kind_of(kind) for name, kind in types.items()}
-
-
-def load_rules(connection: duckdb.DuckDBPyConnection, path: Path) -> RuleSet:
-    return parse_rules(path.read_text(encoding="utf-8"), columns(connection))
-
-
 def pick(row: Row, fields: tuple[str, ...]) -> Payload:
     return {field: row.get(field) for field in fields}
 
@@ -122,103 +161,114 @@ def status(connection: duckdb.DuckDBPyConnection) -> Payload:
     return summary
 
 
-def ranked_entry(entry: Ranked) -> Payload:
+def load_model(workspace: Workspace) -> Model:
+    return parse_model(workspace.model.read_text(encoding="utf-8"))
+
+
+def action_entry(action: Action, row: Row) -> Payload:
     return {
-        "rank": entry.rank,
-        "constituent_id": entry.constituent_id,
-        "action": entry.action.value,
-        "score": entry.score,
-        "reasons": [reason.text for reason in entry.reasons],
-        "reason_ids": [reason.rule_id for reason in entry.reasons],
-        "facts": pick(entry.row, LIST_FIELDS),
+        "list": action.list.value,
+        "rank": action.rank,
+        "constituent_id": action.donor.constituent_id,
+        "channel": action.channel.value,
+        "who": action.who,
+        "message_type": action.message_type,
+        "group": action.group,
+        "reason": action.reason,
+        "channel_note": action.channel_note,
+        "chance": action.chance,
+        "priority": None if action.priority is None else round(action.priority),
+        "calculation": calculation(action),
+        "facts": pick(row, ACTION_FIELDS),
     }
 
 
-def write_report(
-    workspace: Workspace, ranked: tuple[Ranked, ...], as_of: object
-) -> Path:
+def yes_no(value: object) -> str:
+    return {True: "yes", False: "no"}.get(value, "") if isinstance(value, bool) else ""
+
+
+def report_line(action: Action) -> list[str]:
+    donor = action.donor
+    return [
+        action.list.value,
+        str(action.rank),
+        donor.constituent_id,
+        action.channel.value,
+        action.who,
+        action.message_type,
+        action.group,
+        action.reason,
+        action.channel_note,
+        "" if action.chance is None else str(action.chance),
+        str(round(donor.lifetime)),
+        "" if action.priority is None else str(round(action.priority)),
+        calculation(action) or "",
+        str(round(donor.largest)),
+        "" if donor.last_gift_date is None else donor.last_gift_date.isoformat(),
+        str(round(donor.last_gift_amount)),
+        yes_no(donor.gave_fy25),
+        yes_no(donor.gave_fy26),
+        yes_no(donor.gave_fy27),
+        yes_no(donor.has_phone),
+        yes_no(donor.has_email),
+        yes_no(donor.do_not_solicit),
+        "",
+    ]
+
+
+def write_report(workspace: Workspace, actions: list[Action], as_of: object) -> str:
+    workspace.prepare()
     target = workspace.reports / f"call-list-{as_of}.csv"
     with target.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.writer(handle)
-        header: list[str] = [
-            "rank",
-            "constituent_id",
-            "action",
-            "score",
-            "reasons",
-            "outcome",
-        ]
-        lines: list[list[str]] = [
-            [
-                str(entry.rank),
-                entry.constituent_id,
-                entry.action.value,
-                str(entry.score),
-                "; ".join(reason.text for reason in entry.reasons),
-                "",
-            ]
-            for entry in ranked
-        ]
-        writer.writerow(header)
+        lines: list[list[str]] = [report_line(action) for action in actions]
+        writer.writerow(REPORT_COLUMNS)
         writer.writerows(lines)
-    return target
+    return target.name
 
 
-def ranked_list(workspace: Workspace) -> tuple[Payload, tuple[Ranked, ...]]:
+def tally(actions: list[Action]) -> Payload:
+    counts: Payload = {"total": len(actions)}
+    for channel in Channel:
+        counts[channel.value] = sum(1 for a in actions if a.channel is channel)
+    return counts
+
+
+def call_list(workspace: Workspace, limit: int) -> Payload:
     connection = open_database(workspace)
     try:
         current = status(connection)
-        rules = load_rules(connection, workspace.rules)
-        rows = store.fetch(connection, "SELECT * FROM donor_features")
+        model = load_model(workspace)
+        rows = store.fetch(connection, RANKING_ROWS)
     finally:
         connection.close()
-    ranked = rank(rows, rules)
-    write_report(workspace, ranked, current["data_as_of"])
-    return current, ranked
+    asks, thanks = rank(rows, model)
+    by_id = {str(row["constituent_id"]): row for row in rows}
+    return {
+        "status": current,
+        "report": write_report(workspace, asks + thanks, current["data_as_of"]),
+        "summary": {"ask": tally(asks), "thank": tally(thanks)},
+        "ask": [action_entry(a, by_id[a.donor.constituent_id]) for a in asks[:limit]],
+        "thank": [
+            action_entry(a, by_id[a.donor.constituent_id]) for a in thanks[:limit]
+        ],
+    }
+
+
+def call_list_payload(workspace: Workspace, limit: int = 100) -> Payload:
+    try:
+        return call_list(workspace, limit)
+    except (ModelError, NoDataError) as error:
+        return problem_payload(error)
 
 
 def problem_payload(error: Exception) -> Payload:
-    if isinstance(error, RulesError):
+    if isinstance(error, ModelError):
         return {
-            "error": "ranking rules have problems",
+            "error": "ranking settings have problems",
             "problems": str(error).splitlines(),
         }
     return {"error": str(error)}
-
-
-def ranked_payload(workspace: Workspace, limit: int | None = None) -> Payload:
-    try:
-        current, ranked = ranked_list(workspace)
-    except (RulesError, NoDataError) as error:
-        return problem_payload(error)
-    shown = ranked[:limit] if limit else ranked
-    return {
-        "status": current,
-        "report": f"call-list-{current['data_as_of']}.csv",
-        "donors": [ranked_entry(entry) for entry in shown],
-    }
-
-
-def tally(values: list[str]) -> list[Payload]:
-    counts = Counter(values)
-    return [{"label": label, "count": count} for label, count in counts.most_common()]
-
-
-def dashboard_payload(workspace: Workspace, limit: int) -> Payload:
-    try:
-        current, ranked = ranked_list(workspace)
-    except (RulesError, NoDataError) as error:
-        return problem_payload(error)
-    shown = ranked[:limit]
-    return {
-        "status": current,
-        "report": f"call-list-{current['data_as_of']}.csv",
-        "by_action": tally([entry.action.value for entry in shown]),
-        "by_reason": tally(
-            [reason.rule_id for entry in shown for reason in entry.reasons]
-        ),
-        "donors": [ranked_entry(entry) for entry in shown],
-    }
 
 
 def donor_payload(workspace: Workspace, constituent_id: str) -> Payload:

@@ -4,7 +4,7 @@ from donor_compass.ingest import ingest_inbox
 from donor_compass.workspace import Workspace
 
 PLANTED_NAME = "Zebulon Quillfeather"
-RULES = Path(__file__).parents[1] / "config" / "ranking.toml"
+MODEL = Path(__file__).parents[1] / "config" / "model_config.json"
 
 CONSTITUENTS = (
     "constituent_id,display_name,constituent_type,zip,has_email,has_phone,"
@@ -15,9 +15,9 @@ CONSTITUENTS = (
     f"C1,{PLANTED_NAME},Individual,77301,yes,yes,no,Donor Relations,2024-01-05,Check,"
     "2025-12-01,500.00,3,3000.00,1500.00,yes,yes,no,,,Tier 1,0,25GALA;26GALA\n"
     "C2,Fern Mockingbird,Household,77302,yes,no,no,,2024-03-01,Online card,"
-    "2026-11-20,25.00,10,250.00,25.00,yes,yes,yes,Card failed,25,,40,\n"
+    "2026-11-20,25.00,10,2500.00,25.00,yes,yes,yes,Card failed,25,,40,\n"
     "C3,Ivy Roadrunner,Individual,77303,no,yes,yes,,2024-02-01,Check,"
-    "2025-12-10,100.00,2,200.00,100.00,yes,yes,no,,,,0,\n"
+    "2025-12-10,100.00,2,200.00,1000.00,yes,yes,no,,,,0,\n"
     "C4,Moss Cardinal,Individual,77304,yes,yes,no,,2026-11-01,Online card,"
     "2026-11-01,50.00,1,50.00,50.00,no,no,yes,,,,0,\n"
 )
@@ -46,8 +46,15 @@ APPEALS = (
 )
 
 ZIP_CONTEXT = (
-    "zip,zip_median_income,zip_pct_bachelors,zip_median_home_value\n"
-    "77301,120000,45.5,350000\n"
+    "zip,town,in_service_area,donor_count,population,median_household_income,"
+    "median_home_value,pct_households_200k_plus,poverty_pct,irs_avg_agi,"
+    "irs_pct_returns_200k_plus,irs_pct_returns_itemizing_charity,"
+    "irs_avg_charitable_deduction,food_insecurity_pct,snap_pct,"
+    "housing_insecurity_pct,utility_shutoff_threat_pct,lack_transportation_pct,"
+    "social_isolation_pct,capacity_index,need_index,local_need_line,sources\n"
+    "77301,Conroe,yes,40,90000,,,,,72000,6.1,8.2,9100,29.0,18.0,14.0,9.0,8.0,"
+    "33.0,0.31,0.95,About 29% of adults in Conroe (77301) report food insecurity.,"
+    "CDC PLACES 2024 (ZCTA); IRS SOI ZIP 2023\n"
 )
 
 ALL = {
@@ -65,19 +72,19 @@ def write(folder: Path, files: dict[str, str]) -> None:
         (folder / name).write_text(text, encoding="utf-8")
 
 
-def workspace(root: Path, rules: Path = RULES) -> Workspace:
-    current = Workspace(root, rules)
+def workspace(root: Path, model: Path = MODEL) -> Workspace:
+    current = Workspace(root, model)
     current.prepare()
     return current
 
 
-def loaded_workspace(root: Path, rules: Path = RULES) -> Workspace:
-    current = workspace(root, rules)
+def loaded_workspace(root: Path, model: Path = MODEL) -> Workspace:
+    current = workspace(root, model)
     write(current.inbox, ALL)
     return current
 
 
-def ready_workspace(root: Path, rules: Path = RULES) -> Workspace:
-    current = loaded_workspace(root, rules)
+def ready_workspace(root: Path, model: Path = MODEL) -> Workspace:
+    current = loaded_workspace(root, model)
     ingest_inbox(current)
     return current

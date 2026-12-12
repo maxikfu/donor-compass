@@ -13,7 +13,9 @@ from donor_compass.workspace import Workspace
 READ_ONLY = ToolAnnotations(read_only_hint=True, open_world_hint=False)
 
 INSTRUCTIONS = (
-    "Donor Compass ranks the food bank's donors for outreach. It works on donor IDs, "
+    "Donor Compass ranks the food bank's major donors for the CEO: an ask list "
+    "(no gift yet this fiscal year) and a thank-you list (already gave), each donor "
+    "with one channel (CALL, NOTE or EMAIL) and who does it. It works on donor IDs, "
     "never names: staff look names up in Raiser's Edge. Prefer show_call_list when "
     "the user wants to see who to contact. Data is loaded outside this chat by "
     "staff; never ask the user to paste or attach export files."
@@ -27,18 +29,26 @@ class Tools:
     def show_call_list(
         self,
         limit: Annotated[
-            int, Field(description="How many donors to show, 1 to 100.", ge=1, le=100)
+            int,
+            Field(
+                description="How many donors to show per list, 1 to 100.", ge=1, le=100
+            ),
         ] = 25,
     ) -> str:
-        return service.to_json(service.dashboard_payload(self.workspace, limit))
+        return service.to_json(service.call_list_payload(self.workspace, limit))
 
     def list_donors_to_contact(
         self,
         limit: Annotated[
-            int, Field(description="How many donors to return, 1 to 100.", ge=1, le=100)
-        ] = 20,
+            int,
+            Field(
+                description="How many donors to return per list, 1 to 100.",
+                ge=1,
+                le=100,
+            ),
+        ] = 25,
     ) -> str:
-        return service.to_json(service.ranked_payload(self.workspace, limit))
+        return service.to_json(service.call_list_payload(self.workspace, limit))
 
     def get_donor(
         self,
@@ -68,9 +78,9 @@ def build(workspace: Workspace) -> MCPServer[None]:
         name="show_call_list",
         title="Show call list",
         description=(
-            "Opens an interactive call list: donors to contact this week, ranked, "
-            "with the suggested action, the reasons, a summary of why donors are on "
-            "the list, and each donor's gift and contact history on click."
+            "Opens the interactive CEO call list: the ask list and the thank-you "
+            "list, ranked, each donor with a channel (CALL, NOTE or EMAIL), who does "
+            "it and why, plus each donor's gift and contact history on click."
         ),
         annotations=READ_ONLY,
     )(tools.show_call_list)
@@ -81,8 +91,8 @@ def build(workspace: Workspace) -> MCPServer[None]:
         tools.list_donors_to_contact,
         name="list_donors_to_contact",
         description=(
-            "Ranked list of donors to contact this week as JSON, by constituent ID, "
-            "with the suggested action and one-line reasons."
+            "The ask list and thank-you list as JSON, by constituent ID: rank, "
+            "channel, who, message type, reason, and the priority calculation."
         ),
         annotations=READ_ONLY,
     )
